@@ -298,25 +298,44 @@ function showSample(){
 }
 
 function formatAIReply(value){
- const lines=escapeHtml(String(value||'')).split(/\r?\n/);
+ let raw=escapeHtml(String(value||''));
 
- return lines.map(line=>{
+ // Tự tách tiêu đề dù AI viết liền trên một dòng
+ raw=raw.replace(/\s*(\*\*\s*[1-5]\.\s*[^*]+?\*\*)/g,'\n$1\n');
+
+ // Tách các ý dạng dấu sao
+ raw=raw.replace(/\s+\*\s+(?=\*\*)/g,'\n* ');
+
+ const lines=raw.split(/\r?\n/);
+ let html='';
+
+ lines.forEach(line=>{
   let s=line.trim();
 
-  if(!s) return '';
+  if(!s) return;
 
+  // Tiêu đề từng phần
+  if(/^\*\*\s*[1-5]\./.test(s)){
+   s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+   html+=`<div style="font-weight:700;font-size:15px;margin:16px 0 8px;color:var(--text)">${s}</div>`;
+   return;
+  }
+
+  // Gạch đầu dòng
+  if(/^[*•-]\s+/.test(s)){
+   s=s.replace(/^[*•-]\s+/,'');
+   s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+   html+=`<div style="margin:7px 0 7px 10px;line-height:1.65">• ${s}</div>`;
+   return;
+  }
+
+  // Nội dung thông thường
   s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/\*(.*?)\*/g,'<em>$1</em>');
+  html+=`<p style="margin:7px 0;line-height:1.7">${s}</p>`;
+ });
 
-  if(/^[-•]\s+/.test(s)){
-   return `<div style="margin:5px 0 5px 10px">• ${s.replace(/^[-•]\s+/,'')}</div>`;
-  }
-
-  if(/^\d+\.\s+/.test(s)){
-   return `<div style="margin:7px 0">${s}</div>`;
-  }
-
-  return `<p style="margin:7px 0;line-height:1.6">${s}</p>`;
- }).join('');
+ return html;
 }
 
 async function sendReply(){
