@@ -248,16 +248,28 @@ const conversations=[
 
 let currentScenario=0;
 let currentTurn=0;
+let aiHistory=[];
 
 function startConversation(index){
  currentScenario=index;
  currentTurn=0;
+
+ const first=conversations[index].turns[0];
+
+ aiHistory=[{
+  role:"assistant",
+  content:"We are practicing "+conversations[index].title+
+  ". First question: "+first.q+
+  " Vietnamese translation: "+first.vi
+ }];
+
  document.getElementById('scenarioTitle').textContent=conversations[index].title;
  document.getElementById('chat').innerHTML='';
  document.getElementById('reply').disabled=false;
  document.getElementById('sendReplyBtn').disabled=false;
  document.getElementById('conversationFeedback').className='feedback';
  document.getElementById('sampleAnswer').style.display='none';
+
  renderConversation();
 }
 
@@ -288,10 +300,11 @@ function showSample(){
  box.style.display='block';
 }
 
-function sendReply(){
+async function sendReply(){
  const input=document.getElementById('reply');
  const val=input.value.trim();
  const feedback=document.getElementById('conversationFeedback');
+ const button=document.getElementById('sendReplyBtn');
 
  if(!val){
   feedback.className='feedback bad';
@@ -299,26 +312,63 @@ function sendReply(){
   return;
  }
 
- const chat=document.getElementById('chat');
- const answer=document.createElement('div');
- answer.className='bubble user';
- answer.textContent=val;
- chat.appendChild(answer);
+ button.disabled=true;
+ feedback.className='feedback good';
+ feedback.textContent='AI đang suy nghĩ...';
 
- markDay();
- currentTurn++;
+ try{
+  const response=await fetch(
+   'https://my-english-journey-ai.vudinhtu-me.workers.dev/',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+     message:val,
+     history:aiHistory
+    })
+   }
+  );
 
- if(currentTurn<conversations[currentScenario].turns.length){
-  renderConversation();
-  feedback.className='feedback good';
-  feedback.textContent='Good job! Tiếp tục câu hỏi tiếp theo nhé.';
- }else{
-  document.getElementById('conversationStep').textContent='Hoàn thành';
-  feedback.className='feedback good';
-  feedback.textContent='Excellent! Anh đã hoàn thành tình huống hội thoại này.';
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.error || 'AI connection failed');
+  }
+
+  const chat=document.getElementById('chat');
+
+  const answer=document.createElement('div');
+  answer.className='bubble user';
+  answer.textContent=val;
+  chat.appendChild(answer);
+
+  const bot=document.createElement('div');
+  bot.className='bubble bot';
+  bot.textContent=data.reply;
+  chat.appendChild(bot);
+
+  aiHistory.push(
+   {role:'user',content:val},
+   {role:'assistant',content:data.reply}
+  );
+
+  aiHistory=aiHistory.slice(-8);
+
+  document.getElementById('conversationStep').textContent='AI · Hội thoại tự do';
+
   input.value='';
-  input.disabled=true;
-  document.getElementById('sendReplyBtn').disabled=true;
+  markDay();
+
+  feedback.className='feedback good';
+  feedback.textContent='AI đã phản hồi. Anh hãy tiếp tục hội thoại nhé.';
+
+ }catch(error){
+  feedback.className='feedback bad';
+  feedback.textContent='Lỗi kết nối AI: '+error.message;
+ }finally{
+  button.disabled=false;
  }
 }
 
