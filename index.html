@@ -158,6 +158,33 @@ function addWord(){let w=document.getElementById('newWord').value.trim(),m=docum
 function renderWords(){let el=document.getElementById('wordList');if(!state.words.length){el.className='empty';el.textContent='Chưa có từ vựng. Hãy lưu từ đầu tiên!';return}el.className='';el.innerHTML=state.words.map((x,i)=>`<div class="listitem"><div><b>${escapeHtml(x.w)}</b><div class="muted">${escapeHtml(x.m)}</div></div><button class="btn light" onclick="deleteWord(${i})">Xóa</button></div>`).join('')}
 function deleteWord(i){state.words.splice(i,1);persist();renderWords()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function speakEnglish(text){
+ if(!('speechSynthesis' in window)){
+  alert('Trình duyệt chưa hỗ trợ phát âm tự động.');
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-US';
+ utterance.rate=0.9;
+ utterance.pitch=1;
+ window.speechSynthesis.speak(utterance);
+}
+
+function addPronunciationButtons(){
+ document.querySelectorAll('#lesson .en').forEach(el=>{
+  if(el.nextElementSibling?.classList.contains('speak-btn'))return;
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='speak-btn';
+  btn.textContent='🔊 Nghe';
+  btn.style.cssText='margin:6px 0 10px;padding:6px 10px;border:1px solid #d8e1e7;border-radius:8px;background:#fff;color:#17324d;font-size:12px;font-weight:700;';
+  btn.onclick=()=>speakEnglish(el.textContent.trim());
+  el.insertAdjacentElement('afterend',btn);
+ });
+}
+ addPronunciationButtons();
 renderBuilder();renderWords();renderStats();
 </script>
 </body></html>
