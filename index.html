@@ -65,11 +65,63 @@
 const KEY='mej_v1_state';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"lessons":[],"words":[],"days":[],"builderDone":0}');
 function persist(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
-function todayKey(){return new Date().toISOString().slice(0,10)}
-function markDay(){if(!state.days.includes(todayKey()))state.days.push(todayKey());persist()}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='vocab')renderWords();if(id==='progress')renderStats();window.scrollTo({top:0,behavior:'smooth'})}
+
+function todayKey(){
+ const d=new Date();
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dateFromKey(key){
+ const p=key.split('-').map(Number);
+ return new Date(p[0],p[1]-1,p[2]);
+}
+function markDay(){
+ if(!state.days.includes(todayKey()))state.days.push(todayKey());
+ persist();
+}
+function show(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+ if(id==='vocab')renderWords();
+ if(id==='progress')renderStats();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 document.getElementById('today').textContent=new Date().toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
-function renderStats(){let done=state.lessons.includes('lesson01');document.getElementById('lessonsDone').textContent=state.lessons.length;document.getElementById('wordsSaved').textContent=state.words.length;document.getElementById('daysDone').textContent=state.days.length;document.getElementById('streak').textContent=state.days.length;let p=(done?50:0)+(state.builderDone?50:0);document.getElementById('progressText').textContent=p+'%';document.getElementById('progressFill').style.width=p+'%';document.getElementById('weekFill').style.width=Math.min(100,state.days.length/5*100)+'%';document.getElementById('weekText').textContent=Math.min(5,state.days.length)+' / 5 ngày';document.getElementById('wordCount').textContent=state.words.length+' từ'}
+function getStreak(){
+ const days=new Set(state.days);
+ const today=dateFromKey(todayKey());
+ let check=new Date(today);
+ if(!days.has(todayKey()))check.setDate(check.getDate()-1);
+ let count=0;
+ while(days.has(check.getFullYear()+'-'+String(check.getMonth()+1).padStart(2,'0')+'-'+String(check.getDate()).padStart(2,'0'))){
+  count++;
+  check.setDate(check.getDate()-1);
+ }
+ return count;
+}
+function getWeekDays(){
+ const today=dateFromKey(todayKey());
+ const monday=new Date(today);
+ monday.setDate(today.getDate()-(today.getDay()+6)%7);
+ return state.days.filter(key=>{
+  const d=dateFromKey(key);
+  return d>=monday&&d<=today;
+ }).length;
+}
+function renderStats(){
+ let done=state.lessons.includes('lesson01');
+ document.getElementById('lessonsDone').textContent=state.lessons.length;
+ document.getElementById('wordsSaved').textContent=state.words.length;
+ document.getElementById('daysDone').textContent=state.days.length;
+ document.getElementById('streak').textContent=getStreak();
+ let builderProgress=Math.min(3,Math.max(0,Number(state.builderDone)||0));
+ let p=Math.round((done?50:0)+(builderProgress/3*50));
+ document.getElementById('progressText').textContent=p+'%';
+ document.getElementById('progressFill').style.width=p+'%';
+ let weekDays=getWeekDays();
+ document.getElementById('weekFill').style.width=Math.min(100,weekDays/5*100)+'%';
+ document.getElementById('weekText').textContent=Math.min(5,weekDays)+' / 5 ngày';
+ document.getElementById('wordCount').textContent=state.words.length+' từ';
+}
 function saveLesson(){let val=document.getElementById('lessonAnswer').value.trim();let f=document.getElementById('lessonFeedback');if(!val){f.className='feedback bad';f.textContent='Anh hãy thử viết một câu ngắn nhé.';return}state.lessons=[...new Set([...state.lessons,'lesson01'])];markDay();f.className='feedback good';f.textContent='Tốt lắm! Anh đã hoàn thành bài học đầu tiên. Hãy ưu tiên diễn đạt ý của mình, chưa cần hoàn hảo.';persist()}
 const qs=[{vi:'Tôi quản lý một nhóm sản xuất.',words:['I','manage','a','production','team.'],answer:'I manage a production team.'},{vi:'Tôi thường kiểm tra chất lượng vào buổi sáng.',words:['I','usually','check','quality','in','the','morning.'],answer:'I usually check quality in the morning.'},{vi:'Mục tiêu chính của tôi là cải thiện năng suất.',words:['My','main','goal','is','to','improve','productivity.'],answer:'My main goal is to improve productivity.'}];
 let qi=0,chosen=[];
