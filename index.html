@@ -99,8 +99,41 @@
  </div>
 </section>
 <section class="view" id="vocab">
- <button class="back" onclick="show('home')">← Trang chủ</button><div class="eyebrow">MY VOCABULARY</div><h2>Sổ từ vựng cá nhân</h2><div class="card"><label class="small">Từ hoặc cụm từ tiếng Anh</label><input class="field" id="newWord" placeholder="e.g. improve productivity"><label class="small">Nghĩa tiếng Việt</label><input class="field" id="newMeaning" placeholder="cải thiện năng suất"><button class="btn" onclick="addWord()">Lưu từ vựng</button></div><div class="card"><div class="sectionhead"><b>Từ đã lưu</b><span class="small" id="wordCount">0 từ</span></div><div id="wordList" class="empty">Chưa có từ vựng. Hãy lưu từ đầu tiên!</div></div>
-</section>
+ <button class="back" onclick="show('home')">← Trang chủ</button>
+<div class="eyebrow">MY VOCABULARY · V2</div>
+<h2>Khám phá từ vựng</h2>
+<p class="muted">Chọn chủ đề, học từ và cụm từ thông dụng rồi lưu vào sổ cá nhân.</p>
+
+<div class="card">
+ <b>📚 Thư viện theo chủ đề</b>
+ <select class="field" id="vocabCategory" onchange="renderLibrary()">
+  <option value="all">Tất cả chủ đề</option>
+  <option value="Production">🏭 Sản xuất & Máy móc</option>
+  <option value="Quality">🎯 Chất lượng & Cải tiến</option>
+  <option value="Management">👔 Quản lý & Họp</option>
+  <option value="Daily Life">🏠 Cuộc sống hằng ngày</option>
+  <option value="Travel">✈️ Du lịch & Ăn uống</option>
+ </select>
+ <div id="libraryList"></div>
+</div>
+
+<div class="card">
+ <b>✍️ Tự thêm từ vựng</b>
+ <p class="muted">Anh vẫn có thể lưu thêm những từ mình gặp bên ngoài bài học.</p>
+ <label class="small">Từ hoặc cụm từ tiếng Anh</label>
+ <input class="field" id="newWord" placeholder="e.g. improve productivity">
+ <label class="small">Nghĩa tiếng Việt</label>
+ <input class="field" id="newMeaning" placeholder="cải thiện năng suất">
+ <button class="btn" onclick="addWord()">Lưu từ vựng</button>
+</div>
+
+<div class="card">
+ <div class="sectionhead">
+  <b>📖 Sổ từ vựng của tôi</b>
+  <span class="small" id="wordCount">0 từ</span>
+ </div>
+ <div id="wordList" class="empty">Chưa có từ vựng.</div>
+</div></section>
 <section class="view" id="progress">
  <button class="back" onclick="show('home')">← Trang chủ</button><div class="eyebrow">MY PROGRESS</div><h2>Hành trình của tôi</h2><div class="card"><div class="statrow"><div class="stat"><strong id="lessonsDone">0</strong><span>Bài đã học</span></div><div class="stat"><strong id="wordsSaved">0</strong><span>Từ đã lưu</span></div><div class="stat"><strong id="daysDone">0</strong><span>Ngày học</span></div></div></div><div class="card"><b>Mục tiêu tuần này</b><p class="muted">Học 5 ngày, hoàn thành bài học và luyện đặt câu mỗi ngày.</p><div class="track"><div class="fill" id="weekFill"></div></div><p class="small" id="weekText">0 / 5 ngày</p></div><div class="card"><b>Thông điệp dành cho anh</b><p>Fluency comes from practice, not perfection.</p><p class="muted">Sự trôi chảy đến từ luyện tập, không phải sự hoàn hảo.</p></div></section>
 </main>
@@ -126,7 +159,10 @@ function markDay(){
 function show(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
- if(id==='vocab')renderWords();
+ if(id==='vocab'){
+ renderLibrary();
+ renderWords();
+ } 
  if(id==='progress')renderStats();
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -462,7 +498,119 @@ function formatReviewDate(key){
  const d=dateFromKey(key);
  return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
 }
+const vocabularyLibrary=[
+ {id:1,c:'Production',w:'production line',m:'dây chuyền sản xuất'},
+ {id:2,c:'Production',w:'manufacturing process',m:'quy trình sản xuất'},
+ {id:3,c:'Production',w:'machine operation',m:'vận hành máy móc'},
+ {id:4,c:'Production',w:'production capacity',m:'năng lực sản xuất'},
+ {id:5,c:'Production',w:'labor productivity',m:'năng suất lao động'},
 
+ {id:6,c:'Quality',w:'quality control',m:'kiểm soát chất lượng'},
+ {id:7,c:'Quality',w:'root cause',m:'nguyên nhân gốc rễ'},
+ {id:8,c:'Quality',w:'defect rate',m:'tỷ lệ lỗi'},
+ {id:9,c:'Quality',w:'continuous improvement',m:'cải tiến liên tục'},
+ {id:10,c:'Quality',w:'corrective action',m:'hành động khắc phục'},
+
+ {id:11,c:'Management',w:'assign a task',m:'giao một nhiệm vụ'},
+ {id:12,c:'Management',w:'follow up',m:'theo dõi, đôn đốc'},
+ {id:13,c:'Management',w:'daily meeting',m:'cuộc họp hằng ngày'},
+ {id:14,c:'Management',w:'action plan',m:'kế hoạch hành động'},
+ {id:15,c:'Management',w:'report progress',m:'báo cáo tiến độ'},
+
+ {id:16,c:'Daily Life',w:'take a break',m:'nghỉ giải lao'},
+ {id:17,c:'Daily Life',w:'get ready',m:'chuẩn bị sẵn sàng'},
+ {id:18,c:'Daily Life',w:'spend time with family',m:'dành thời gian cho gia đình'},
+ {id:19,c:'Daily Life',w:'do the housework',m:'làm việc nhà'},
+ {id:20,c:'Daily Life',w:'make a decision',m:'đưa ra quyết định'},
+
+ {id:21,c:'Travel',w:'book a hotel',m:'đặt phòng khách sạn'},
+ {id:22,c:'Travel',w:'local food',m:'đồ ăn địa phương'},
+ {id:23,c:'Travel',w:'make a reservation',m:'đặt chỗ trước'},
+ {id:24,c:'Travel',w:'try something new',m:'thử điều gì đó mới'},
+ {id:25,c:'Travel',w:'travel itinerary',m:'lịch trình chuyến đi'}
+];
+
+const vocabCategoryNames={
+ Production:'🏭 Sản xuất & Máy móc',
+ Quality:'🎯 Chất lượng & Cải tiến',
+ Management:'👔 Quản lý & Họp',
+ 'Daily Life':'🏠 Cuộc sống hằng ngày',
+ Travel:'✈️ Du lịch & Ăn uống'
+};
+
+function renderLibrary(){
+ const el=document.getElementById('libraryList');
+ if(!el)return;
+
+ const selected=document.getElementById('vocabCategory').value;
+ const items=vocabularyLibrary.filter(x=>
+  selected==='all'||x.c===selected
+ );
+
+ let html='';
+ let lastCategory='';
+
+ items.forEach(x=>{
+  if(x.c!==lastCategory){
+   lastCategory=x.c;
+   html+=`<h3 style="font-size:14px;margin:18px 0 8px">
+    ${vocabCategoryNames[x.c]}
+   </h3>`;
+  }
+
+  const saved=state.words.some(y=>
+   String(y.w).toLowerCase()===x.w.toLowerCase()
+  );
+
+  html+=`<div class="listitem">
+   <div style="flex:1;min-width:0">
+    <b>${escapeHtml(x.w)}</b>
+    <div class="muted">${escapeHtml(x.m)}</div>
+   </div>
+   <div style="display:flex;align-items:center;gap:5px">
+    <button class="btn light"
+     style="padding:7px 9px"
+     data-word="${escapeHtml(x.w)}"
+     onclick="speakEnglish(this.dataset.word)">🔊</button>
+    <button class="btn ${saved?'secondary':''}"
+     style="padding:7px 9px"
+     ${saved?'disabled':''}
+     onclick="saveLibraryWord(${x.id})">
+     ${saved?'Đã lưu':'+ Lưu'}
+    </button>
+   </div>
+  </div>`;
+ });
+
+ el.innerHTML=html;
+}
+
+function saveLibraryWord(id){
+ const item=vocabularyLibrary.find(x=>x.id===id);
+ if(!item)return;
+
+ const exists=state.words.some(x=>
+  String(x.w).toLowerCase()===item.w.toLowerCase()
+ );
+
+ if(exists){
+  alert('Từ này đã có trong sổ từ vựng.');
+  return;
+ }
+
+ state.words.unshift({
+  w:item.w,
+  m:item.m,
+  category:item.c,
+  source:'Library',
+  reviewLevel:0,
+  nextReview:todayKey()
+ });
+
+ persist();
+ renderLibrary();
+ renderWords();
+}
 function addWord(){
  let w=document.getElementById('newWord').value.trim();
  let m=document.getElementById('newMeaning').value.trim();
