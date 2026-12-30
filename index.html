@@ -122,7 +122,29 @@ function renderStats(){
  document.getElementById('weekText').textContent=Math.min(5,weekDays)+' / 5 ngày';
  document.getElementById('wordCount').textContent=state.words.length+' từ';
 }
-function saveLesson(){let val=document.getElementById('lessonAnswer').value.trim();let f=document.getElementById('lessonFeedback');if(!val){f.className='feedback bad';f.textContent='Anh hãy thử viết một câu ngắn nhé.';return}state.lessons=[...new Set([...state.lessons,'lesson01'])];markDay();f.className='feedback good';f.textContent='Tốt lắm! Anh đã hoàn thành bài học đầu tiên. Hãy ưu tiên diễn đạt ý của mình, chưa cần hoàn hảo.';persist()}
+
+function saveLesson(){
+ const input=document.getElementById('lessonAnswer');
+ const val=input.value.trim();
+ const f=document.getElementById('lessonFeedback');
+ const words=val.split(/\s+/).filter(Boolean);
+
+ if(words.length<2){
+  f.className='feedback bad';
+  f.textContent='Hãy viết ít nhất 2 từ để hoàn thành ý của mình nhé.';
+  return;
+ }
+
+ if(!state.lessonAnswers)state.lessonAnswers={};
+ state.lessonAnswers.lesson01=val;
+
+ state.lessons=[...new Set([...state.lessons,'lesson01'])];
+ markDay();
+
+ f.className='feedback good';
+ f.textContent='Tốt lắm! Câu trả lời đã được lưu. Anh đã hoàn thành bài học đầu tiên.';
+ persist();
+}
 const qs=[{vi:'Tôi quản lý một nhóm sản xuất.',words:['I','manage','a','production','team.'],answer:'I manage a production team.'},{vi:'Tôi thường kiểm tra chất lượng vào buổi sáng.',words:['I','usually','check','quality','in','the','morning.'],answer:'I usually check quality in the morning.'},{vi:'Mục tiêu chính của tôi là cải thiện năng suất.',words:['My','main','goal','is','to','improve','productivity.'],answer:'My main goal is to improve productivity.'}];
 let qi=0,chosen=[];
 function renderBuilder(){let q=qs[qi];document.getElementById('levelLabel').textContent='CÂU '+(qi+1)+' / '+qs.length;document.getElementById('builderQuestion').textContent=q.vi;document.getElementById('answerZone').innerHTML=chosen.length?chosen.map((w,i)=>`<button class="word" onclick="removeWord(${i})">${w}</button>`).join(''):'<span class="muted">Chạm vào từ bên dưới theo đúng thứ tự</span>';document.getElementById('wordBank').innerHTML=q.words.map((w,i)=>`<button class="word ${chosen.includes(i)?'used':''}" onclick="pickWord(${i})">${w}</button>`).join('');document.getElementById('builderFeedback').className='feedback';document.getElementById('nextBtn').style.display='none';document.getElementById('checkBtn').style.display='inline-block'}
