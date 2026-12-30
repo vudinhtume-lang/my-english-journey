@@ -103,7 +103,37 @@
 <div class="eyebrow">MY VOCABULARY · V2</div>
 <h2>Khám phá từ vựng</h2>
 <p class="muted">Chọn chủ đề, học từ và cụm từ thông dụng rồi lưu vào sổ cá nhân.</p>
+<div class="card">
+ <div class="eyebrow">AI VOCABULARY EXPLORER</div>
+ <h3 style="margin:8px 0">🤖 Khám phá từ vựng cùng AI</h3>
+ <p class="muted">
+  Nhập chủ đề bất kỳ. AI sẽ tạo từ và cụm từ mới,
+  kèm nghĩa tiếng Việt và ví dụ thực tế.
+ </p>
 
+ <label class="small">Chủ đề muốn học</label>
+ <input
+  class="field"
+  id="aiVocabTopic"
+  placeholder="e.g. Production improvement, Family, Travel..."
+  value="Production improvement">
+
+ <label class="small">Trình độ tiếng Anh</label>
+ <select class="field" id="aiVocabLevel">
+  <option value="A1">A1 · Beginner</option>
+  <option value="A2">A2 · Elementary</option>
+  <option value="B1" selected>B1 · Intermediate</option>
+  <option value="B2">B2 · Upper Intermediate</option>
+ </select>
+
+ <button class="btn" id="generateVocabBtn"
+  onclick="generateVocabulary()" style="width:100%">
+  ✨ AI tạo 10 từ mới
+ </button>
+
+ <p class="muted" id="aiVocabStatus"></p>
+ <div id="aiVocabResults"></div>
+</div>
 <div class="card">
  <b>📚 Thư viện theo chủ đề</b>
  <select class="field" id="vocabCategory" onchange="renderLibrary()">
