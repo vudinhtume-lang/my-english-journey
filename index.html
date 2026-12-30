@@ -273,8 +273,7 @@ function startConversation(index){
 
 function renderConversation(){
  const turn=conversations[currentScenario].turns[currentTurn];
- document.getElementById('conversationStep').textContent='Câu '+(currentTurn+1)+' / 3';
- const chat=document.getElementById('chat');
+ document.getElementById('conversationStep').textContent='AI đang dẫn dắt hội thoại'; const chat=document.getElementById('chat');
 
  const question=document.createElement('div');
  question.className='bubble bot';
