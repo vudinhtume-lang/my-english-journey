@@ -172,7 +172,109 @@ function nextBuilder(){
   document.getElementById('nextBtn').style.display='none';
  }
 }
-function sendReply(){let val=document.getElementById('reply').value.trim();if(!val)return;let chat=document.getElementById('chat');let b=document.createElement('div');b.className='bubble user';b.textContent=val;chat.appendChild(b);let hint=document.createElement('div');hint.className='bubble bot';hint.textContent='Good effort! Hãy thử mở rộng câu bằng cách thêm: where, what, hoặc how often. (Phần phản hồi AI cá nhân hóa sẽ được tích hợp ở bản tiếp theo.)';chat.appendChild(hint);document.getElementById('reply').value='';markDay()}
+
+const conversations=[
+ {
+  title:'Self-introduction',
+  turns:[
+   {q:'Hello! What do you do?',vi:'Xin chào! Anh làm công việc gì?',sample:'I work in a manufacturing company.'},
+   {q:'What are your main responsibilities?',vi:'Trách nhiệm chính của anh là gì?',sample:'I am responsible for production and quality.'},
+   {q:'What is your main goal at work?',vi:'Mục tiêu chính trong công việc của anh là gì?',sample:'My main goal is to improve productivity.'}
+  ]
+ },
+ {
+  title:'Daily Meeting',
+  turns:[
+   {q:'Good morning! How is production today?',vi:'Chào buổi sáng! Tình hình sản xuất hôm nay thế nào?',sample:'Production is running normally today.'},
+   {q:'Do you have any problems on the line?',vi:'Trên chuyền có vấn đề gì không?',sample:'We have a small problem with machine performance.'},
+   {q:'What is your action plan?',vi:'Kế hoạch hành động của anh là gì?',sample:'We will check the machine and improve the process.'}
+  ]
+ },
+ {
+  title:'Production Problem',
+  turns:[
+   {q:'What is the current problem?',vi:'Vấn đề hiện tại là gì?',sample:'The machine has a performance problem.'},
+   {q:'What is the possible cause?',vi:'Nguyên nhân có thể là gì?',sample:'The possible cause is unstable machine operation.'},
+   {q:'How will you solve this problem?',vi:'Anh sẽ giải quyết vấn đề này thế nào?',sample:'We will check the machine and take corrective action.'}
+  ]
+ }
+];
+
+let currentScenario=0;
+let currentTurn=0;
+
+function startConversation(index){
+ currentScenario=index;
+ currentTurn=0;
+ document.getElementById('scenarioTitle').textContent=conversations[index].title;
+ document.getElementById('chat').innerHTML='';
+ document.getElementById('reply').disabled=false;
+ document.getElementById('sendReplyBtn').disabled=false;
+ document.getElementById('conversationFeedback').className='feedback';
+ document.getElementById('sampleAnswer').style.display='none';
+ renderConversation();
+}
+
+function renderConversation(){
+ const turn=conversations[currentScenario].turns[currentTurn];
+ document.getElementById('conversationStep').textContent='Câu '+(currentTurn+1)+' / 3';
+ const chat=document.getElementById('chat');
+
+ const question=document.createElement('div');
+ question.className='bubble bot';
+ question.textContent=turn.q;
+ chat.appendChild(question);
+
+ const translation=document.createElement('div');
+ translation.className='bubble bot';
+ translation.textContent=turn.vi;
+ chat.appendChild(translation);
+
+ document.getElementById('sampleAnswer').style.display='none';
+ document.getElementById('reply').value='';
+ document.getElementById('conversationFeedback').className='feedback';
+}
+
+function showSample(){
+ const turn=conversations[currentScenario].turns[currentTurn];
+ const box=document.getElementById('sampleAnswer');
+ box.textContent='Gợi ý: '+turn.sample;
+ box.style.display='block';
+}
+
+function sendReply(){
+ const input=document.getElementById('reply');
+ const val=input.value.trim();
+ const feedback=document.getElementById('conversationFeedback');
+
+ if(!val){
+  feedback.className='feedback bad';
+  feedback.textContent='Hãy nhập câu trả lời trước nhé.';
+  return;
+ }
+
+ const chat=document.getElementById('chat');
+ const answer=document.createElement('div');
+ answer.className='bubble user';
+ answer.textContent=val;
+ chat.appendChild(answer);
+
+ markDay();
+ currentTurn++;
+
+ if(currentTurn<conversations[currentScenario].turns.length){
+  renderConversation();
+  feedback.className='feedback good';
+  feedback.textContent='Good job! Tiếp tục câu hỏi tiếp theo nhé.';
+ }else{
+  document.getElementById('conversationStep').textContent='Hoàn thành';
+  feedback.className='feedback good';
+  feedback.textContent='Excellent! Anh đã hoàn thành tình huống hội thoại này.';
+  input.value='';
+  input.disabled=true;
+  document.getElementById('sendReplyBtn').disabled=true;
+ }
+}
 
 let revealedWords=new Set();
 
