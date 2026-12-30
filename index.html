@@ -159,7 +159,19 @@ function pickWord(i){if(!chosen.includes(i)){chosen.push(i);renderBuilder()}}
 function removeWord(i){chosen.splice(i,1);renderBuilder()}
 function resetBuilder(){chosen=[];renderBuilder()}
 function checkBuilder(){let answer=chosen.map(i=>qs[qi].words[i]).join(' '),f=document.getElementById('builderFeedback');if(answer===qs[qi].answer){f.className='feedback good';f.textContent='Chính xác! '+answer;state.builderDone=Math.max(state.builderDone,qi+1);markDay();persist();document.getElementById('nextBtn').style.display='inline-block';document.getElementById('checkBtn').style.display='none'}else{f.className='feedback bad';f.textContent='Chưa đúng thứ tự. Hãy thử lại. Gợi ý: Chủ ngữ + động từ + phần còn lại.'}}
-function nextBuilder(){if(qi<qs.length-1){qi++;chosen=[];renderBuilder()}else{let f=document.getElementById('builderFeedback');f.className='feedback good';f.textContent='Hoàn thành 3 câu! Anh đã luyện cách xây dựng câu cơ bản.';document.getElementById('nextBtn').style.display='none';}}
+
+function nextBuilder(){
+ if(qi<qs.length-1){
+  qi++;
+  chosen=[];
+  renderBuilder();
+ }else{
+  let f=document.getElementById('builderFeedback');
+  f.className='feedback good';
+  f.textContent='Excellent! Anh đã hoàn thành cả 6 câu luyện tập. Keep practicing!';
+  document.getElementById('nextBtn').style.display='none';
+ }
+}
 function sendReply(){let val=document.getElementById('reply').value.trim();if(!val)return;let chat=document.getElementById('chat');let b=document.createElement('div');b.className='bubble user';b.textContent=val;chat.appendChild(b);let hint=document.createElement('div');hint.className='bubble bot';hint.textContent='Good effort! Hãy thử mở rộng câu bằng cách thêm: where, what, hoặc how often. (Phần phản hồi AI cá nhân hóa sẽ được tích hợp ở bản tiếp theo.)';chat.appendChild(hint);document.getElementById('reply').value='';markDay()}
 
 let revealedWords=new Set();
