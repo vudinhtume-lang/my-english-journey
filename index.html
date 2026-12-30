@@ -315,64 +315,48 @@ function showSample(){
 function formatAIReply(value){
  let raw=escapeHtml(String(value||''));
 
- // Tự tách tiêu đề dù AI viết liền trên một dòng
  raw=raw.replace(/\s*(\*\*\s*[1-5]\.\s*[^*]+?\*\*)/g,'\n$1\n');
-
- // Tách các ý dạng dấu sao
  raw=raw.replace(/\s+\*\s+(?=\*\*)/g,'\n* ');
 
  const lines=raw.split(/\r?\n/);
  let html='';
+ let inNaturalSection=false;
 
  lines.forEach(line=>{
   let s=line.trim();
 
-  if(!s) return;
+  if(!s)return;
 
-  // Tiêu đề từng phần
   if(/^\*\*\s*[1-5]\./.test(s)){
+   inNaturalSection=/^\*\*\s*2\./.test(s);
    s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
    html+=`<div style="font-weight:700;font-size:15px;margin:16px 0 8px;color:var(--text)">${s}</div>`;
    return;
   }
 
-  // Gạch đầu dòng
   if(/^[*•-]\s+/.test(s)){
    s=s.replace(/^[*•-]\s+/,'');
+   const english=s.split(/\s*[\(（]/)[0].trim();
    s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-   html+=`<div style="margin:7px 0 7px 10px;line-height:1.65">• ${s}</div>`;
+
+   let speaker='';
+
+   if(inNaturalSection &&
+      /^[A-Za-z][A-Za-z0-9\s,'’".!?-]*$/.test(english) &&
+      english.split(/\s+/).length>=3){
+    speaker=` <button type="button" data-speak="${escapeHtml(english)}" style="border:0;background:transparent;font-size:17px;cursor:pointer;padding:2px 5px" title="Nghe câu tiếng Anh">🔊</button>`;
+   }
+
+   html+=`<div style="margin:7px 0 7px 10px;line-height:1.8">• ${s}${speaker}</div>`;
    return;
   }
 
-  // Nội dung thông thường
   s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
   s=s.replace(/\*(.*?)\*/g,'<em>$1</em>');
   html+=`<p style="margin:7px 0;line-height:1.7">${s}</p>`;
  });
 
  return html;
-}
-function getCorrectedEnglish(reply){
- const match=String(reply||'').match(
-  /\*\*\s*2\.\s*CÁCH DIỄN ĐẠT TỰ NHIÊN HƠN\s*\*\*([\s\S]*?)(?=\*\*\s*[3-5]\.|$)/i
- );
-
- if(!match)return '';
-
- const lines=match[1]
-  .replace(/\*\*/g,'')
-  .split(/\r?\n/)
-  .map(line=>line.trim()
-   .replace(/^[•*-]\s*/,'')
-   .replace(/\s*[\(（].*$/,'')
-   .trim()
-  )
-  .filter(Boolean);
-
- return lines.find(line=>
-  /^[A-Za-z][A-Za-z0-9\s,'’".!?-]*$/.test(line)
-  && line.split(/\s+/).length>=3
- )||'';
 }
 async function sendReply(){
  const input=document.getElementById('reply');
@@ -422,17 +406,9 @@ async function sendReply(){
   bot.className='bubble bot';
     bot.innerHTML=formatAIReply(data.reply);
 
-  const corrected=getCorrectedEnglish(data.reply);
-
-  if(corrected){
-   const listenBtn=document.createElement('button');
-   listenBtn.type='button';
-   listenBtn.className='btn light';
-   listenBtn.style.cssText='margin-top:10px;padding:8px 12px;font-size:12px';
-   listenBtn.textContent='🔊 Nghe câu tiếng Anh đã sửa';
-   listenBtn.onclick=()=>speakEnglish(corrected);
-   bot.appendChild(listenBtn);
-  }
+    bot.querySelectorAll('[data-speak]').forEach(btn=>{
+   btn.onclick=()=>speakEnglish(btn.dataset.speak);
+  });
 
   chat.appendChild(bot);
 
