@@ -154,8 +154,91 @@ function resetBuilder(){chosen=[];renderBuilder()}
 function checkBuilder(){let answer=chosen.map(i=>qs[qi].words[i]).join(' '),f=document.getElementById('builderFeedback');if(answer===qs[qi].answer){f.className='feedback good';f.textContent='Chính xác! '+answer;state.builderDone=Math.max(state.builderDone,qi+1);markDay();persist();document.getElementById('nextBtn').style.display='inline-block';document.getElementById('checkBtn').style.display='none'}else{f.className='feedback bad';f.textContent='Chưa đúng thứ tự. Hãy thử lại. Gợi ý: Chủ ngữ + động từ + phần còn lại.'}}
 function nextBuilder(){if(qi<qs.length-1){qi++;chosen=[];renderBuilder()}else{let f=document.getElementById('builderFeedback');f.className='feedback good';f.textContent='Hoàn thành 3 câu! Anh đã luyện cách xây dựng câu cơ bản.';document.getElementById('nextBtn').style.display='none';}}
 function sendReply(){let val=document.getElementById('reply').value.trim();if(!val)return;let chat=document.getElementById('chat');let b=document.createElement('div');b.className='bubble user';b.textContent=val;chat.appendChild(b);let hint=document.createElement('div');hint.className='bubble bot';hint.textContent='Good effort! Hãy thử mở rộng câu bằng cách thêm: where, what, hoặc how often. (Phần phản hồi AI cá nhân hóa sẽ được tích hợp ở bản tiếp theo.)';chat.appendChild(hint);document.getElementById('reply').value='';markDay()}
-function addWord(){let w=document.getElementById('newWord').value.trim(),m=document.getElementById('newMeaning').value.trim();if(!w||!m){alert('Hãy nhập cả từ tiếng Anh và nghĩa tiếng Việt.');return}state.words.unshift({w,m});document.getElementById('newWord').value='';document.getElementById('newMeaning').value='';persist();renderWords()}
-function renderWords(){let el=document.getElementById('wordList');if(!state.words.length){el.className='empty';el.textContent='Chưa có từ vựng. Hãy lưu từ đầu tiên!';return}el.className='';el.innerHTML=state.words.map((x,i)=>`<div class="listitem"><div><b>${escapeHtml(x.w)}</b><div class="muted">${escapeHtml(x.m)}</div></div><button class="btn light" onclick="deleteWord(${i})">Xóa</button></div>`).join('')}
+
+let revealedWords=new Set();
+
+function addDaysKey(days){
+ const d=dateFromKey(todayKey());
+ d.setDate(d.getDate()+days);
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function formatReviewDate(key){
+ const d=dateFromKey(key);
+ return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+}
+
+function addWord(){
+ let w=document.getElementById('newWord').value.trim();
+ let m=document.getElementById('newMeaning').value.trim();
+ if(!w||!m){
+  alert('Hãy nhập cả từ tiếng Anh và nghĩa tiếng Việt.');
+  return;
+ }
+ state.words.unshift({
+  w,m,
+  reviewLevel:0,
+  nextReview:todayKey()
+ });
+ document.getElementById('newWord').value='';
+ document.getElementById('newMeaning').value='';
+ persist();
+ renderWords();
+}
+
+function toggleMeaning(i){
+ if(revealedWords.has(i))revealedWords.delete(i);
+ else revealedWords.add(i);
+ renderWords();
+}
+
+function reviewWord(i,remembered){
+ let word=state.words[i];
+ if(!word)return;
+
+ if(remembered){
+  word.reviewLevel=Math.min(4,(Number(word.reviewLevel)||0)+1);
+  const intervals=[1,3,7,14];
+  word.nextReview=addDaysKey(intervals[word.reviewLevel-1]);
+ }else{
+  word.reviewLevel=0;
+  word.nextReview=addDaysKey(1);
+ }
+
+ revealedWords.delete(i);
+ markDay();
+ renderWords();
+}
+
+function renderWords(){
+ let el=document.getElementById('wordList');
+ if(!state.words.length){
+  el.className='empty';
+  el.textContent='Chưa có từ vựng. Hãy lưu từ đầu tiên!';
+  document.getElementById('wordCount').textContent='0 từ';
+  return;
+ }
+
+ let today=todayKey();
+ let due=state.words.filter(x=>!x.nextReview||x.nextReview<=today).length;
+ document.getElementById('wordCount').textContent=state.words.length+' từ · '+due+' cần ôn';
+
+ el.className='';
+ el.innerHTML=state.words.map((x,i)=>{
+  let isDue=!x.nextReview||x.nextReview<=today;
+  let shown=revealedWords.has(i);
+  return `<div class="listitem">
+   <div style="flex:1;min-width:0">
+    <b>${escapeHtml(x.w)}</b>
+    <div class="muted">${shown?escapeHtml(x.m):'Nghĩa tiếng Việt đang được ẩn'}</div>
+    <div class="small" style="margin-top:5px">${isDue?'📌 Đến hạn ôn':'Ôn tiếp: '+formatReviewDate(x.nextReview)}</div>
+    <button class="btn light" style="margin-top:7px;padding:7px 10px" onclick="toggleMeaning(${i})">${shown?'Ẩn nghĩa':'Hiện nghĩa'}</button>
+    ${shown?`<div style="margin-top:7px"><button class="btn" style="padding:7px 10px" onclick="reviewWord(${i},true)">Đã nhớ</button> <button class="btn secondary" style="padding:7px 10px" onclick="reviewWord(${i},false)">Chưa nhớ</button></div>`:''}
+   </div>
+   <button class="btn light" onclick="deleteWord(${i})">Xóa</button>
+  </div>`;
+ }).join('');
+}
 function deleteWord(i){state.words.splice(i,1);persist();renderWords()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
