@@ -352,7 +352,24 @@ function formatAIReply(value){
 
  return html;
 }
+function getCorrectedEnglish(reply){
+ const match=String(reply||'').match(
+  /\*\*\s*2\.\s*CÁCH DIỄN ĐẠT TỰ NHIÊN HƠN\s*\*\*([\s\S]*?)(?=\*\*\s*[3-5]\.|$)/i
+ );
 
+ if(!match)return '';
+
+ const lines=match[1]
+  .replace(/\*\*/g,'')
+  .split(/\r?\n/)
+  .map(line=>line.trim().replace(/^[•*-]\s*/,''))
+  .filter(Boolean);
+
+ return lines.find(line=>
+  /^[A-Za-z][A-Za-z0-9\s,'’".!?-]*$/.test(line)
+  && line.split(/\s+/).length>=3
+ )||'';
+}
 async function sendReply(){
  const input=document.getElementById('reply');
  const val=input.value.trim();
@@ -399,7 +416,20 @@ async function sendReply(){
 
   const bot=document.createElement('div');
   bot.className='bubble bot';
-  bot.innerHTML=formatAIReply(data.reply);
+    bot.innerHTML=formatAIReply(data.reply);
+
+  const corrected=getCorrectedEnglish(data.reply);
+
+  if(corrected){
+   const listenBtn=document.createElement('button');
+   listenBtn.type='button';
+   listenBtn.className='btn light';
+   listenBtn.style.cssText='margin-top:10px;padding:8px 12px;font-size:12px';
+   listenBtn.textContent='🔊 Nghe câu tiếng Anh đã sửa';
+   listenBtn.onclick=()=>speakEnglish(corrected);
+   bot.appendChild(listenBtn);
+  }
+
   chat.appendChild(bot);
 
   aiHistory.push(
