@@ -297,6 +297,28 @@ function showSample(){
  box.style.display='block';
 }
 
+function formatAIReply(value){
+ const lines=escapeHtml(String(value||'')).split(/\r?\n/);
+
+ return lines.map(line=>{
+  let s=line.trim();
+
+  if(!s) return '';
+
+  s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+
+  if(/^[-•]\s+/.test(s)){
+   return `<div style="margin:5px 0 5px 10px">• ${s.replace(/^[-•]\s+/,'')}</div>`;
+  }
+
+  if(/^\d+\.\s+/.test(s)){
+   return `<div style="margin:7px 0">${s}</div>`;
+  }
+
+  return `<p style="margin:7px 0;line-height:1.6">${s}</p>`;
+ }).join('');
+}
+
 async function sendReply(){
  const input=document.getElementById('reply');
  const val=input.value.trim();
@@ -343,7 +365,7 @@ async function sendReply(){
 
   const bot=document.createElement('div');
   bot.className='bubble bot';
-  bot.textContent=data.reply;
+  bot.innerHTML=formatAIReply(data.reply);
   chat.appendChild(bot);
 
   aiHistory.push(
