@@ -89,8 +89,9 @@
   <div id="sampleAnswer" class="phrase" style="display:none"></div>
 
   <label class="small" for="reply">Your answer</label>
-  <textarea class="field" id="reply" rows="3" placeholder="Type your answer in English..."></textarea>
-
+<textarea class="field" id="reply" rows="3" placeholder="Type or speak your answer in English..."></textarea>
+<button class="btn light" type="button" id="voiceBtn" onclick="startVoiceInput()" style="margin:8px 0">🎙️ Trả lời bằng giọng nói</button>
+<p class="muted" id="voiceStatus">Chạm nút và nói một câu tiếng Anh.</p>
   <button class="btn" id="sendReplyBtn" onclick="sendReply()">Gửi câu trả lời</button>
 <button class="btn light" type="button" onclick="startConversation(currentScenario)" style="margin-top:8px">↻ Bắt đầu lại hội thoại</button>
   <div id="conversationFeedback" class="feedback"></div>
@@ -293,7 +294,21 @@ function renderConversation(){
 function showSample(){
  const turn=conversations[currentScenario].turns[currentTurn];
  const box=document.getElementById('sampleAnswer');
- box.textContent='Gợi ý: '+turn.sample;
+
+ box.innerHTML='';
+
+ const text=document.createElement('div');
+ text.textContent='Gợi ý: '+turn.sample;
+ box.appendChild(text);
+
+ const btn=document.createElement('button');
+ btn.type='button';
+ btn.className='btn light';
+ btn.style.marginTop='8px';
+ btn.textContent='🔊 Nghe câu tiếng Anh';
+ btn.onclick=()=>speakEnglish(turn.sample);
+
+ box.appendChild(btn);
  box.style.display='block';
 }
 
@@ -509,7 +524,47 @@ function speakEnglish(text){
  utterance.pitch=1;
  window.speechSynthesis.speak(utterance);
 }
+let voiceRecognition=null;
 
+function startVoiceInput(){
+ const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ const btn=document.getElementById('voiceBtn');
+ const status=document.getElementById('voiceStatus');
+ const input=document.getElementById('reply');
+
+ if(!SpeechRecognition){
+  status.textContent='Trình duyệt chưa hỗ trợ nhận diện giọng nói.';
+  return;
+ }
+
+ voiceRecognition=new SpeechRecognition();
+ voiceRecognition.lang='en-US';
+ voiceRecognition.continuous=false;
+ voiceRecognition.interimResults=false;
+
+ btn.disabled=true;
+ btn.textContent='🎙️ Đang nghe...';
+ status.textContent='Anh hãy nói câu trả lời bằng tiếng Anh.';
+
+ voiceRecognition.onresult=function(event){
+  const transcript=event.results[0][0].transcript;
+  input.value=(input.value.trim()+' '+transcript).trim();
+  status.textContent='Đã nhận diện: '+transcript;
+ };
+
+ voiceRecognition.onerror=function(event){
+  status.textContent='Lỗi nhận diện: '+event.error;
+ };
+
+ voiceRecognition.onend=function(){
+  btn.disabled=false;
+  btn.textContent='🎙️ Trả lời bằng giọng nói';
+ };
+
+ voiceRecognition.start();
+}
 function addPronunciationButtons(){
  document.querySelectorAll('#lesson .en').forEach(el=>{
   if(el.nextElementSibling?.classList.contains('speak-btn'))return;
