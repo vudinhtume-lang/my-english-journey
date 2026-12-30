@@ -618,11 +618,13 @@ function addWord(){
   alert('Hãy nhập cả từ tiếng Anh và nghĩa tiếng Việt.');
   return;
  }
- state.words.unshift({
-  w,m,
-  reviewLevel:0,
-  nextReview:todayKey()
- });
+   state.words.unshift({
+   w,m,
+   category:'My Words',
+   source:'Manual',
+   reviewLevel:0,
+   nextReview:todayKey()
+  });
  document.getElementById('newWord').value='';
  document.getElementById('newMeaning').value='';
  persist();
