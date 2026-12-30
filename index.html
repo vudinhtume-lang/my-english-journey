@@ -362,7 +362,11 @@ function getCorrectedEnglish(reply){
  const lines=match[1]
   .replace(/\*\*/g,'')
   .split(/\r?\n/)
-  .map(line=>line.trim().replace(/^[•*-]\s*/,''))
+  .map(line=>line.trim()
+   .replace(/^[•*-]\s*/,'')
+   .replace(/\s*[\(（].*$/,'')
+   .trim()
+  )
   .filter(Boolean);
 
  return lines.find(line=>
