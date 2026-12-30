@@ -524,7 +524,13 @@ function renderWords(){
   let shown=revealedWords.has(i);
   return `<div class="listitem">
    <div style="flex:1;min-width:0">
-    <b>${escapeHtml(x.w)}</b>
+   <b>${escapeHtml(x.w)}</b>
+<button type="button"
+ onclick="speakEnglish(this.dataset.word)"
+ data-word="${escapeHtml(x.w)}"
+ style="border:0;background:#e8f1ff;border-radius:20px;padding:4px 8px;margin-left:5px;font-size:15px">
+ 🔊
+</button>
     <div class="muted">${shown?escapeHtml(x.m):'Nghĩa tiếng Việt đang được ẩn'}</div>
     <div class="small" style="margin-top:5px">${isDue?'📌 Đến hạn ôn':'Ôn tiếp: '+formatReviewDate(x.nextReview)}</div>
     <button class="btn light" style="margin-top:7px;padding:7px 10px" onclick="toggleMeaning(${i})">${shown?'Ẩn nghĩa':'Hiện nghĩa'}</button>
