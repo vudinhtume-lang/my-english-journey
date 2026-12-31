@@ -106,8 +106,8 @@
  <h2>My Vocabulary</h2>
  <p class="muted">Chọn một chức năng để bắt đầu học từ vựng.</p>
 
- <!-- 4 CHỨC NĂNG CHÍNH -->
- <div class="grid" style="margin-top:16px">
+ <!-- 4 CHỨC NĂNG CHÍNH 
+ <div class="grid" id="vocabMenu" style="margin-top:16px">
   <button class="tile" onclick="openVocabSection('aiVocabPanel')">
    <div class="ico">🤖</div>
    <b>AI Vocabulary Explorer</b>
@@ -297,36 +297,63 @@
    </div>
   </div>
  </div>
+<script>
+function openVocabSection(id){
+  const menu=document.getElementById('vocabMenu');
 
- <script>
- function openVocabSection(id){
-  document.getElementById('aiVocabPanel').style.display='none';
-  document.getElementById('libraryPanel').style.display='none';
-  document.getElementById('addWordPanel').style.display='none';
-  document.getElementById('gamesPanel').style.display='none';
+  const panels=[
+    'aiVocabPanel',
+    'libraryPanel',
+    'addWordPanel',
+    'gamesPanel'
+  ];
 
-  document.getElementById(id).style.display='block';
-
-  document.getElementById('vocab').scrollIntoView({
-   behavior:'smooth',
-   block:'start'
+  panels.forEach(panel=>{
+    document.getElementById(panel).style.display='none';
   });
- }
-
- function backToVocab(){
-  document.getElementById('aiVocabPanel').style.display='none';
-  document.getElementById('libraryPanel').style.display='none';
-  document.getElementById('addWordPanel').style.display='none';
-  document.getElementById('gamesPanel').style.display='none';
 
   document.getElementById('flashcardGame').style.display='none';
 
-  document.getElementById('vocab').scrollIntoView({
-   behavior:'smooth',
-   block:'start'
+  menu.style.display='none';
+
+  const selected=document.getElementById(id);
+  selected.style.display='block';
+
+  // Cập nhật thư viện ngay khi mở
+  if(id==='libraryPanel'){
+    renderLibrary();
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
   });
- }
- </script>
+}
+
+function backToVocab(){
+  const panels=[
+    'aiVocabPanel',
+    'libraryPanel',
+    'addWordPanel',
+    'gamesPanel'
+  ];
+
+  panels.forEach(panel=>{
+    document.getElementById(panel).style.display='none';
+  });
+
+  document.getElementById('flashcardGame').style.display='none';
+
+  // Hiện lại 4 thẻ chức năng
+  document.getElementById('vocabMenu').style.display='grid';
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+}
+</script>
+ 
 </section>
 
  <script>
