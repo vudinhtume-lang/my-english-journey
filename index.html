@@ -1044,7 +1044,12 @@ function toggleLibraryCategory(category){
 
 
 function saveLibraryWord(id){
- const item=vocabularyLibrary.find(x=>x.id===id);
+ const items=[
+  ...vocabularyLibrary,
+  ...(state.libraryAIWords||[])
+ ];
+
+ const item=items.find(x=>String(x.id)===String(id));
  if(!item)return;
 
  const exists=state.words.some(x=>
