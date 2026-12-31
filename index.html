@@ -1042,7 +1042,84 @@ function toggleLibraryCategory(category){
  renderLibrary();
 }
 
+async function generateLibraryWords(category){
+ const current=getLibraryItems(category);
 
+ if(current.length>=100){
+  alert('Chủ đề này đã đạt 100 từ/cụm từ.');
+  return;
+ }
+
+ const knownWords=[
+  ...current.map(x=>x.w),
+  ...state.words.map(x=>x.w)
+ ];
+
+ try{
+  const response=await fetch(
+   'https://my-english-journey-ai.vudinhtu-me.workers.dev/',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+     mode:'vocabulary',
+     topic:vocabCategoryNames[category]+
+      '. Practical English vocabulary for daily use.',
+     level:'B1',
+     knownWords:knownWords
+    })
+   }
+  );
+
+  const data=await response.json();
+
+  if(!response.ok||!data.success){
+   throw new Error(data.error||'AI connection failed');
+  }
+
+  if(!Array.isArray(data.words)||!data.words.length){
+   throw new Error('AI chưa tạo được từ vựng.');
+  }
+
+  if(!Array.isArray(state.libraryAIWords)){
+   state.libraryAIWords=[];
+  }
+
+  const existing=new Set(
+   getLibraryItems(category).map(x=>x.w.toLowerCase())
+  );
+
+  let added=0;
+
+  data.words.forEach((item,i)=>{
+   const word=String(item.word||'').trim();
+   if(!word||existing.has(word.toLowerCase()))return;
+   if(getLibraryItems(category).length>=100)return;
+
+   existing.add(word.toLowerCase());
+
+   state.libraryAIWords.push({
+    id:'lib_'+Date.now()+'_'+i,
+    c:category,
+    w:word,
+    m:item.meaning||''
+   });
+
+   added++;
+  });
+
+  persist();
+  renderLibrary();
+
+  alert('AI đã bổ sung '+added+
+   ' từ/cụm từ mới cho chủ đề '+vocabCategoryNames[category]+'.');
+
+ }catch(error){
+  alert('Lỗi tạo từ vựng: '+error.message);
+ }
+}
 function saveLibraryWord(id){
  const items=[
   ...vocabularyLibrary,
