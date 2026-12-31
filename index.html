@@ -217,48 +217,237 @@
    <b>Fill in the Blank</b>
    <span>Điền từ còn thiếu</span>
   </button>
-  <button class="tile" disabled>
-   <div class="ico">🎧</div>
-   <b>Listen and Choose</b>
-   <span>Nghe và chọn từ</span>
+
+<section class="view" id="vocab">
+ <button class="back" onclick="show('home')">← Trang chủ</button>
+
+ <div class="eyebrow">MY ENGLISH JOURNEY</div>
+ <h2>My Vocabulary</h2>
+ <p class="muted">Chọn một chức năng để bắt đầu học từ vựng.</p>
+
+ <!-- 4 CHỨC NĂNG CHÍNH -->
+ <div class="grid" style="margin-top:16px">
+  <button class="tile" onclick="openVocabSection('aiVocabPanel')">
+   <div class="ico">🤖</div>
+   <b>AI Vocabulary Explorer</b>
+   <span>Khám phá từ mới cùng AI</span>
   </button>
-  <button class="tile" disabled>
-   <div class="ico">🧩</div>
-   <b>Make a Sentence</b>
-   <span>Sắp xếp thành câu</span>
+
+  <button class="tile" onclick="openVocabSection('libraryPanel')">
+   <div class="ico">📚</div>
+   <b>Thư viện theo chủ đề</b>
+   <span>Tra cứu từ vựng</span>
+  </button>
+
+  <button class="tile" onclick="openVocabSection('addWordPanel')">
+   <div class="ico">✍️</div>
+   <b>Thêm từ vựng</b>
+   <span>Lưu từ mới cá nhân</span>
+  </button>
+
+  <button class="tile" onclick="openVocabSection('gamesPanel')">
+   <div class="ico">🎮</div>
+   <b>Vocabulary Games</b>
+   <span>6 trò chơi ghi nhớ</span>
   </button>
  </div>
 
- <div id="flashcardGame" style="display:none;margin-top:16px">
-  <div class="sectionhead">
-   <b>🃏 Flashcards</b>
-   <span class="small" id="flashcardCount"></span>
+ <!-- 1. AI VOCABULARY EXPLORER -->
+ <div id="aiVocabPanel" style="display:none;margin-top:18px">
+  <button class="back" onclick="backToVocab()">← Quay lại Vocabulary</button>
+
+  <div class="card">
+   <div class="eyebrow">AI VOCABULARY EXPLORER</div>
+   <h3 style="margin:8px 0">🤖 Khám phá từ vựng cùng AI</h3>
+   <p class="muted">
+    Nhập chủ đề bất kỳ. AI sẽ tạo từ và cụm từ mới,
+    kèm nghĩa tiếng Việt và ví dụ thực tế.
+   </p>
+
+   <label class="small">Chủ đề muốn học</label>
+   <input class="field" id="aiVocabTopic"
+    placeholder="e.g. Production improvement, Family, Travel..."
+    value="Production improvement">
+
+   <label class="small">Trình độ tiếng Anh</label>
+   <select class="field" id="aiVocabLevel">
+    <option value="A1">A1 · Beginner</option>
+    <option value="A2">A2 · Elementary</option>
+    <option value="B1" selected>B1 · Intermediate</option>
+    <option value="B2">B2 · Upper Intermediate</option>
+   </select>
+
+   <button class="btn" id="generateVocabBtn"
+    onclick="document.getElementById('aiVocabStatus').textContent='Nút đã nhận lệnh'; generateVocabulary()"
+    style="width:100%">✨ AI tạo 10 từ mới</button>
+
+   <p class="muted" id="aiVocabStatus"></p>
+   <div id="aiVocabResults"></div>
+  </div>
+ </div>
+
+ <!-- 2. THƯ VIỆN THEO CHỦ ĐỀ -->
+ <div id="libraryPanel" style="display:none;margin-top:18px">
+  <button class="back" onclick="backToVocab()">← Quay lại Vocabulary</button>
+
+  <div class="card">
+   <b>📚 Thư viện theo chủ đề</b>
+   <select class="field" id="vocabCategory" onchange="renderLibrary()">
+    <option value="all">Tất cả chủ đề</option>
+    <option value="Production">🏭 Sản xuất & Máy móc</option>
+    <option value="Quality">🎯 Chất lượng & Cải tiến</option>
+    <option value="Management">👔 Quản lý & Họp</option>
+    <option value="Daily Life">🏠 Cuộc sống hằng ngày</option>
+    <option value="Travel">✈️ Du lịch & Ăn uống</option>
+   </select>
+   <div id="libraryList"></div>
+  </div>
+ </div>
+
+ <!-- 3. THÊM TỪ VỰNG VÀ SỔ TỪ VỰNG -->
+ <div id="addWordPanel" style="display:none;margin-top:18px">
+  <button class="back" onclick="backToVocab()">← Quay lại Vocabulary</button>
+
+  <div class="card">
+   <b>✍️ Tự thêm từ vựng</b>
+   <p class="muted">Anh vẫn có thể lưu thêm những từ mình gặp bên ngoài bài học.</p>
+
+   <label class="small">Từ hoặc cụm từ tiếng Anh</label>
+   <input class="field" id="newWord" placeholder="e.g. improve productivity">
+
+   <label class="small">Nghĩa tiếng Việt</label>
+   <input class="field" id="newMeaning" placeholder="cải thiện năng suất">
+
+   <button class="btn" onclick="addWord()">Lưu từ vựng</button>
   </div>
 
-  <div class="phrase" style="text-align:center;padding:25px 12px">
-   <div class="small">TỪ TIẾNG ANH</div>
-   <div class="en" id="flashcardWord" style="font-size:24px;margin:14px 0"></div>
-   <button class="btn light" onclick="speakEnglish(document.getElementById('flashcardWord').textContent)">🔊 Nghe phát âm</button>
+  <div class="card">
+   <div class="sectionhead">
+    <b>📖 Sổ từ vựng của tôi</b>
+    <span class="small" id="wordCount">0 từ</span>
+   </div>
+   <div id="wordList" class="empty">Chưa có từ vựng.</div>
+  </div>
+ </div>
 
-   <div id="flashcardMeaning" style="display:none;margin-top:20px">
-    <div class="small">NGHĨA TIẾNG VIỆT</div>
-    <div id="flashcardMeaningText" style="font-size:18px;font-weight:700;margin-top:8px"></div>
-    <div id="flashcardExample" class="muted" style="margin-top:12px"></div>
+ <!-- 4. VOCABULARY GAMES -->
+ <div id="gamesPanel" style="display:none;margin-top:18px">
+  <button class="back" onclick="backToVocab()">← Quay lại Vocabulary</button>
+
+  <div class="card">
+   <div class="eyebrow">VOCABULARY GAMES</div>
+   <h3 style="margin:8px 0">🎮 Trò chơi ghi nhớ từ vựng</h3>
+   <p class="muted">Luyện tập với những từ đã lưu trong sổ từ vựng.</p>
+
+   <div class="grid">
+    <button class="tile" onclick="startFlashcards()">
+     <div class="ico">🃏</div>
+     <b>Flashcards</b>
+     <span>Lật thẻ ghi nhớ</span>
+    </button>
+
+    <button class="tile" disabled>
+     <div class="ico">🎯</div>
+     <b>Choose the Meaning</b>
+     <span>Chọn nghĩa đúng</span>
+    </button>
+
+    <button class="tile" disabled>
+     <div class="ico">🔗</div>
+     <b>Word Matching</b>
+     <span>Nối từ với nghĩa</span>
+    </button>
+
+    <button class="tile" disabled>
+     <div class="ico">✍️</div>
+     <b>Fill in the Blank</b>
+     <span>Điền từ còn thiếu</span>
+    </button>
+
+    <button class="tile" disabled>
+     <div class="ico">🎧</div>
+     <b>Listen and Choose</b>
+     <span>Nghe và chọn từ</span>
+    </button>
+
+    <button class="tile" disabled>
+     <div class="ico">🧩</div>
+     <b>Make a Sentence</b>
+     <span>Sắp xếp thành câu</span>
+    </button>
+   </div>
+
+   <!-- FLASHCARDS -->
+   <div id="flashcardGame" style="display:none;margin-top:16px">
+    <div class="sectionhead">
+     <b>🃏 Flashcards</b>
+     <span class="small" id="flashcardCount"></span>
+    </div>
+
+    <div class="phrase" style="text-align:center;padding:25px 12px">
+     <div class="small">TỪ TIẾNG ANH</div>
+     <div class="en" id="flashcardWord" style="font-size:24px;margin:14px 0"></div>
+     <button class="btn light"
+      onclick="speakEnglish(document.getElementById('flashcardWord').textContent)">
+      🔊 Nghe phát âm
+     </button>
+
+     <div id="flashcardMeaning" style="display:none;margin-top:20px">
+      <div class="small">NGHĨA TIẾNG VIỆT</div>
+      <div id="flashcardMeaningText" style="font-size:18px;font-weight:700;margin-top:8px"></div>
+      <div id="flashcardExample" class="muted" style="margin-top:12px"></div>
+     </div>
+    </div>
+
+    <button class="btn" id="revealFlashcardBtn"
+     onclick="revealFlashcard()" style="width:100%">Hiện nghĩa</button>
+
+    <div id="flashcardReviewButtons" style="display:none;gap:8px;margin-top:10px">
+     <button class="btn secondary" onclick="answerFlashcard(false)" style="flex:1">Chưa nhớ</button>
+     <button class="btn" onclick="answerFlashcard(true)" style="flex:1">Đã nhớ</button>
+    </div>
+
+    <button class="btn light" onclick="nextFlashcard()"
+     style="width:100%;margin-top:10px">Bỏ qua →</button>
+
+    <button class="back" onclick="closeFlashcards()" style="margin-top:14px">
+     ← Đóng trò chơi
+    </button>
    </div>
   </div>
-
-  <button class="btn" id="revealFlashcardBtn" onclick="revealFlashcard()" style="width:100%">Hiện nghĩa</button>
-
-  <div id="flashcardReviewButtons" style="display:none;gap:8px;margin-top:10px">
-   <button class="btn secondary" onclick="answerFlashcard(false)" style="flex:1">Chưa nhớ</button>
-   <button class="btn" onclick="answerFlashcard(true)" style="flex:1">Đã nhớ</button>
-  </div>
-
-  <button class="btn light" onclick="nextFlashcard()" style="width:100%;margin-top:10px">Bỏ qua →</button>
-  <button class="back" onclick="closeFlashcards()" style="margin-top:14px">← Đóng trò chơi</button>
  </div>
-</div>
+
+ <script>
+ function openVocabSection(id){
+  document.getElementById('aiVocabPanel').style.display='none';
+  document.getElementById('libraryPanel').style.display='none';
+  document.getElementById('addWordPanel').style.display='none';
+  document.getElementById('gamesPanel').style.display='none';
+
+  document.getElementById(id).style.display='block';
+
+  document.getElementById('vocab').scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+ }
+
+ function backToVocab(){
+  document.getElementById('aiVocabPanel').style.display='none';
+  document.getElementById('libraryPanel').style.display='none';
+  document.getElementById('addWordPanel').style.display='none';
+  document.getElementById('gamesPanel').style.display='none';
+
+  document.getElementById('flashcardGame').style.display='none';
+
+  document.getElementById('vocab').scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+ }
+ </script>
 </section>
+
  <script>
 function todayKey(){
  const d=new Date();
