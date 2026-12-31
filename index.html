@@ -100,9 +100,36 @@
 </section>
 <section class="view" id="vocab">
  <button class="back" onclick="show('home')">← Trang chủ</button>
-<div class="eyebrow">MY VOCABULARY · V2</div>
-<h2>Khám phá từ vựng</h2>
-<p class="muted">Chọn chủ đề, học từ và cụm từ thông dụng rồi lưu vào sổ cá nhân.</p>
+
+<div class="eyebrow">MY ENGLISH JOURNEY</div>
+<h2>My Vocabulary</h2>
+<p class="muted">Chọn một chức năng để bắt đầu học từ vựng.</p>
+
+<div class="grid" style="margin-top:16px">
+ <button class="tile" onclick="openVocabSection('aiVocabPanel')">
+  <div class="ico">🤖</div>
+  <b>AI Vocabulary Explorer</b>
+  <span>Khám phá từ mới cùng AI</span>
+ </button>
+
+ <button class="tile" onclick="openVocabSection('libraryPanel')">
+  <div class="ico">📚</div>
+  <b>Thư viện theo chủ đề</b>
+  <span>Tra cứu từ vựng</span>
+ </button>
+
+ <button class="tile" onclick="openVocabSection('addWordPanel')">
+  <div class="ico">✍️</div>
+  <b>Thêm từ vựng</b>
+  <span>Lưu từ mới cá nhân</span>
+ </button>
+
+ <button class="tile" onclick="openVocabSection('gamesPanel')">
+  <div class="ico">🎮</div>
+  <b>Vocabulary Games</b>
+  <span>6 trò chơi ghi nhớ</span>
+ </button>
+</div>
 <div class="card">
  <div class="eyebrow">AI VOCABULARY EXPLORER</div>
  <h3 style="margin:8px 0">🤖 Khám phá từ vựng cùng AI</h3>
