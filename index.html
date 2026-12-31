@@ -940,6 +940,101 @@ function renderWords(){
   </div>`;
  }).join('');
 }
+   
+// =====================================
+// VOCABULARY GAME 1: FLASHCARDS
+// =====================================
+
+let flashcardDeck = [];
+let flashcardIndex = 0;
+let flashcardRevealed = false;
+
+function startFlashcards(){
+ if(!state.words.length){
+  alert('Anh hãy lưu ít nhất một từ vựng trước nhé!');
+  return;
+ }
+
+ flashcardDeck = state.words.slice();
+
+ // Trộn ngẫu nhiên các thẻ
+ for(let i=flashcardDeck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [flashcardDeck[i],flashcardDeck[j]]=
+  [flashcardDeck[j],flashcardDeck[i]];
+ }
+
+ flashcardIndex=0;
+ flashcardRevealed=false;
+
+ document.getElementById('flashcardGame').style.display='block';
+
+ renderFlashcard();
+
+ document.getElementById('flashcardGame').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+ });
+}
+
+function renderFlashcard(){
+ const card=flashcardDeck[flashcardIndex];
+
+ if(!card)return;
+
+ document.getElementById('flashcardCount').textContent=
+  (flashcardIndex+1)+' / '+flashcardDeck.length;
+
+ document.getElementById('flashcardWord').textContent=card.w;
+
+ document.getElementById('flashcardMeaningText').textContent=card.m;
+
+ document.getElementById('flashcardExample').textContent=
+  card.example||'';
+
+ document.getElementById('flashcardMeaning').style.display=
+  flashcardRevealed?'block':'none';
+
+ document.getElementById('revealFlashcardBtn').style.display=
+  flashcardRevealed?'none':'block';
+
+ document.getElementById('flashcardReviewButtons').style.display=
+  flashcardRevealed?'flex':'none';
+}
+
+function revealFlashcard(){
+ flashcardRevealed=true;
+ renderFlashcard();
+}
+
+function answerFlashcard(remembered){
+ const card=flashcardDeck[flashcardIndex];
+ const index=state.words.indexOf(card);
+
+ if(index!==-1){
+  reviewWord(index,remembered);
+ }
+
+ nextFlashcard();
+}
+
+function nextFlashcard(){
+ flashcardIndex++;
+ flashcardRevealed=false;
+
+ if(flashcardIndex>=flashcardDeck.length){
+  alert('🎉 Anh đã hoàn thành lượt Flashcards!');
+  closeFlashcards();
+  return;
+ }
+
+ renderFlashcard();
+}
+
+function closeFlashcards(){
+ document.getElementById('flashcardGame').style.display='none';
+}
+
 function deleteWord(i){state.words.splice(i,1);persist();renderWords()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
