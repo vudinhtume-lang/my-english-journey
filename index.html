@@ -951,52 +951,97 @@ const vocabCategoryNames={
  Travel:'✈️ Du lịch & Ăn uống'
 };
 
+
+let expandedLibraryCategories = new Set();
+
+function getLibraryItems(category){
+ const aiWords=state.libraryAIWords||[];
+
+ return [
+  ...vocabularyLibrary.filter(x=>x.c===category),
+  ...aiWords.filter(x=>x.c===category)
+ ];
+}
+
 function renderLibrary(){
  const el=document.getElementById('libraryList');
  if(!el)return;
 
  const selected=document.getElementById('vocabCategory').value;
- const items=vocabularyLibrary.filter(x=>
-  selected==='all'||x.c===selected
- );
+ const categories=Object.keys(vocabCategoryNames)
+  .filter(c=>selected==='all'||c===selected);
 
  let html='';
- let lastCategory='';
 
- items.forEach(x=>{
-  if(x.c!==lastCategory){
-   lastCategory=x.c;
-   html+=`<h3 style="font-size:14px;margin:18px 0 8px">
-    ${vocabCategoryNames[x.c]}
-   </h3>`;
+ categories.forEach(category=>{
+  const items=getLibraryItems(category);
+  const expanded=expandedLibraryCategories.has(category);
+  const visible=expanded?items:items.slice(0,5);
+
+  html+=`<div style="margin-top:18px">
+   <h3 style="font-size:15px;margin-bottom:8px">
+    ${vocabCategoryNames[category]}
+   </h3>
+   <div class="muted" style="margin-bottom:10px">
+    ${items.length} từ/cụm từ · Mục tiêu 50–100
+   </div>`;
+
+  visible.forEach(x=>{
+   const saved=state.words.some(y=>
+    String(y.w).toLowerCase()===x.w.toLowerCase()
+   );
+
+   html+=`<div class="listitem">
+    <div style="flex:1;min-width:0">
+     <b>${escapeHtml(x.w)}</b>
+     <div class="muted">${escapeHtml(x.m)}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px">
+     <button class="btn light"
+      style="padding:7px 9px"
+      data-word="${escapeHtml(x.w)}"
+      onclick="speakEnglish(this.dataset.word)">🔊</button>
+     <button class="btn ${saved?'secondary':''}"
+      style="padding:7px 9px"
+      ${saved?'disabled':''}
+      onclick="saveLibraryWord('${x.id}')">
+      ${saved?'Đã lưu':'+ Lưu'}
+     </button>
+    </div>
+   </div>`;
+  });
+
+  if(items.length>5){
+   html+=`<button class="btn light"
+    style="width:100%;margin-top:8px"
+    onclick="toggleLibraryCategory('${category}')">
+    ${expanded?'Thu gọn':'Xem thêm'}
+   </button>`;
   }
 
-  const saved=state.words.some(y=>
-   String(y.w).toLowerCase()===x.w.toLowerCase()
-  );
+  if(items.length<100){
+   html+=`<button class="btn"
+    style="width:100%;margin-top:8px"
+    onclick="generateLibraryWords('${category}')">
+    ✨ AI bổ sung 10 từ/cụm từ
+   </button>`;
+  }
 
-  html+=`<div class="listitem">
-   <div style="flex:1;min-width:0">
-    <b>${escapeHtml(x.w)}</b>
-    <div class="muted">${escapeHtml(x.m)}</div>
-   </div>
-   <div style="display:flex;align-items:center;gap:5px">
-    <button class="btn light"
-     style="padding:7px 9px"
-     data-word="${escapeHtml(x.w)}"
-     onclick="speakEnglish(this.dataset.word)">🔊</button>
-    <button class="btn ${saved?'secondary':''}"
-     style="padding:7px 9px"
-     ${saved?'disabled':''}
-     onclick="saveLibraryWord(${x.id})">
-     ${saved?'Đã lưu':'+ Lưu'}
-    </button>
-   </div>
-  </div>`;
+  html+='</div>';
  });
 
  el.innerHTML=html;
 }
+
+function toggleLibraryCategory(category){
+ if(expandedLibraryCategories.has(category)){
+  expandedLibraryCategories.delete(category);
+ }else{
+  expandedLibraryCategories.add(category);
+ }
+ renderLibrary();
+}
+
 
 function saveLibraryWord(id){
  const item=vocabularyLibrary.find(x=>x.id===id);
