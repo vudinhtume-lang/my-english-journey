@@ -357,6 +357,44 @@ function backToVocab(){
 </section>
 
  <script>
+  // =====================================
+// APP STATE & LOCAL STORAGE
+// =====================================
+
+let state = (function(){
+  const empty = {
+    lessons: [],
+    words: [],
+    days: [],
+    builderDone: 0,
+    lessonAnswers: {}
+  };
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem('mej_v1_state') || 'null'
+    );
+
+    if(saved && typeof saved === 'object'){
+      return {...empty, ...saved};
+    }
+  } catch(error) {
+    console.warn('Không đọc được dữ liệu đã lưu:', error);
+  }
+
+  return empty;
+})();
+
+function persist(){
+  try {
+    localStorage.setItem(
+      'mej_v1_state',
+      JSON.stringify(state)
+    );
+  } catch(error) {
+    console.error('Không lưu được dữ liệu:', error);
+  }
+}
 function todayKey(){
  const d=new Date();
  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
