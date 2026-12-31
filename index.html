@@ -162,17 +162,76 @@
   <span class="small" id="wordCount">0 từ</span>
  </div>
  <div id="wordList" class="empty">Chưa có từ vựng.</div>
-</div></section>
-<section class="view" id="progress">
- <button class="back" onclick="show('home')">← Trang chủ</button><div class="eyebrow">MY PROGRESS</div><h2>Hành trình của tôi</h2><div class="card"><div class="statrow"><div class="stat"><strong id="lessonsDone">0</strong><span>Bài đã học</span></div><div class="stat"><strong id="wordsSaved">0</strong><span>Từ đã lưu</span></div><div class="stat"><strong id="daysDone">0</strong><span>Ngày học</span></div></div></div><div class="card"><b>Mục tiêu tuần này</b><p class="muted">Học 5 ngày, hoàn thành bài học và luyện đặt câu mỗi ngày.</p><div class="track"><div class="fill" id="weekFill"></div></div><p class="small" id="weekText">0 / 5 ngày</p></div><div class="card"><b>Thông điệp dành cho anh</b><p>Fluency comes from practice, not perfection.</p><p class="muted">Sự trôi chảy đến từ luyện tập, không phải sự hoàn hảo.</p></div></section>
-</main>
 </div>
-<nav class="bottom"><div class="nav"><button class="active" data-view="home" onclick="show('home')"><i>⌂</i>Trang chủ</button><button data-view="lesson" onclick="show('lesson')"><i>▤</i>Bài học</button><button data-view="builder" onclick="show('builder')"><i>🧩</i>Đặt câu</button><button data-view="progress" onclick="show('progress')"><i>▥</i>Tiến độ</button></div></nav>
-<script>
-const KEY='mej_v1_state';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"lessons":[],"words":[],"days":[],"builderDone":0}');
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
 
+<div class="card">
+ <div class="eyebrow">VOCABULARY GAMES</div>
+ <h3 style="margin:8px 0">🎮 Trò chơi ghi nhớ từ vựng</h3>
+ <p class="muted">Luyện tập với những từ đã lưu trong sổ từ vựng.</p>
+
+ <div class="grid">
+  <button class="tile" onclick="startFlashcards()">
+   <div class="ico">🃏</div>
+   <b>Flashcards</b>
+   <span>Lật thẻ ghi nhớ</span>
+  </button>
+  <button class="tile" disabled>
+   <div class="ico">🎯</div>
+   <b>Choose the Meaning</b>
+   <span>Chọn nghĩa đúng</span>
+  </button>
+  <button class="tile" disabled>
+   <div class="ico">🔗</div>
+   <b>Word Matching</b>
+   <span>Nối từ với nghĩa</span>
+  </button>
+  <button class="tile" disabled>
+   <div class="ico">✍️</div>
+   <b>Fill in the Blank</b>
+   <span>Điền từ còn thiếu</span>
+  </button>
+  <button class="tile" disabled>
+   <div class="ico">🎧</div>
+   <b>Listen and Choose</b>
+   <span>Nghe và chọn từ</span>
+  </button>
+  <button class="tile" disabled>
+   <div class="ico">🧩</div>
+   <b>Make a Sentence</b>
+   <span>Sắp xếp thành câu</span>
+  </button>
+ </div>
+
+ <div id="flashcardGame" style="display:none;margin-top:16px">
+  <div class="sectionhead">
+   <b>🃏 Flashcards</b>
+   <span class="small" id="flashcardCount"></span>
+  </div>
+
+  <div class="phrase" style="text-align:center;padding:25px 12px">
+   <div class="small">TỪ TIẾNG ANH</div>
+   <div class="en" id="flashcardWord" style="font-size:24px;margin:14px 0"></div>
+   <button class="btn light" onclick="speakEnglish(document.getElementById('flashcardWord').textContent)">🔊 Nghe phát âm</button>
+
+   <div id="flashcardMeaning" style="display:none;margin-top:20px">
+    <div class="small">NGHĨA TIẾNG VIỆT</div>
+    <div id="flashcardMeaningText" style="font-size:18px;font-weight:700;margin-top:8px"></div>
+    <div id="flashcardExample" class="muted" style="margin-top:12px"></div>
+   </div>
+  </div>
+
+  <button class="btn" id="revealFlashcardBtn" onclick="revealFlashcard()" style="width:100%">Hiện nghĩa</button>
+
+  <div id="flashcardReviewButtons" style="display:none;gap:8px;margin-top:10px">
+   <button class="btn secondary" onclick="answerFlashcard(false)" style="flex:1">Chưa nhớ</button>
+   <button class="btn" onclick="answerFlashcard(true)" style="flex:1">Đã nhớ</button>
+  </div>
+
+  <button class="btn light" onclick="nextFlashcard()" style="width:100%;margin-top:10px">Bỏ qua →</button>
+  <button class="back" onclick="closeFlashcards()" style="margin-top:14px">← Đóng trò chơi</button>
+ </div>
+</div>
+</section>
 function todayKey(){
  const d=new Date();
  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
