@@ -300,6 +300,79 @@ body{height:100vh;height:100dvh}
 #home .dailyCard .go{margin-top:6px;padding:6px 12px}
 #home .lesson h3{font-size:17px}
 #home .card,#home .dailyCard{margin-bottom:7px}
+/* Conversation full-screen chat */
+#conversationPlay.active{display:flex;flex-direction:column;height:100%}
+#conversationPlay .eyebrow{margin-bottom:6px}
+#conversationSlot{flex:1;min-height:0;display:flex}
+#conversationSlot .card{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important;padding:12px 13px}
+#conversationSlot .sectionhead{margin:0 0 8px;flex:0 0 auto}
+#conversationPlay .chat{flex:1;min-height:0;max-height:none!important;overflow-y:auto;margin:0;padding-right:2px;scrollbar-width:none}
+#conversationPlay .chat::-webkit-scrollbar{display:none}
+.convControls{flex:0 0 auto;padding-top:9px;border-top:1px solid var(--line);margin-top:9px}
+.convRow{display:flex;gap:8px;align-items:stretch}
+.convRow+.convRow{margin-top:8px}
+.convRow .btn{padding:9px 12px;font-size:13.5px;border-radius:13px;white-space:nowrap}
+.convRow .btn.grow{flex:1}
+#reply{flex:1;margin:0!important;padding:10px 12px!important;height:44px;resize:none;border-radius:13px}
+#sampleAnswer{max-height:17vh;overflow-y:auto;margin:0 0 8px;font-size:13px}
+#conversationFeedback{margin:0 0 8px;padding:8px 11px;font-size:12.5px}
+#voiceStatus{display:none}
+/* Progress dashboard fit */
+#progress.active{display:flex;flex-direction:column;height:100%}
+#progress h2{font-size:20px!important;margin:2px 0 8px}
+#progress>.muted{display:none}
+#progress .stat{padding:9px}
+#progress .stat strong{font-size:19px}
+#progress .card{padding:11px 13px!important;margin-top:9px!important;margin-bottom:0}
+#progress .weekbars{height:64px;margin-top:8px}
+#progress .anaRow{padding:6px 0;font-size:13px}
+#progress .card:last-child{flex:1;min-height:0;overflow:hidden;cursor:pointer}
+.skillRow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.skillRow span{width:92px;flex:0 0 auto}
+.skillRow .track{flex:1;background:#e3edf2;height:7px}
+.skillRow b{width:36px;text-align:right}
+.skillRow.weak span{color:#c73e2c;font-weight:800}
+#anaSuggest{font-size:13px;line-height:1.5}
+/* progress fit2 */
+#progress .card{padding:9px 12px!important;margin-top:7px!important}
+#progress .weekbars{height:50px}
+#progress .weekbar i{margin-bottom:3px}
+#anaRows{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#progress .anaRow{padding:4px 0;font-size:12px}
+#progress .skillRow{margin:4px 0;font-size:12px}
+#anaSuggest{font-size:12.5px}
+#progress .stat{padding:7px}
+#progress .stat strong{font-size:17px}
+#progress h2{margin-bottom:6px}
+#anaRecent .anaRow:nth-child(n+4){display:none}
+#progress .card{margin-top:6px!important}
+#progress .weekbars{height:46px}
+/* Vocab menu 2x2 */
+#vocabMenu{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:11px;margin-top:12px!important}
+#vocabMenu .tile:nth-child(3){grid-column:auto;min-height:0}
+#vocabMenu .tile{min-height:118px!important;display:flex;flex-direction:column;justify-content:center}
+#savedPanel .card{margin-top:0}
+/* Progress: saved stat opens notebook, bigger analysis */
+#progress .goalCard{padding:8px 12px!important}
+#progress .goalCard .muted{display:none}
+#progress .goalCard .track{margin-top:6px}
+#progress .analysisCard{flex:1;display:flex;flex-direction:column}
+#progress .analysisCard .weekbars{height:82px;flex:0 0 auto;margin-top:10px}
+#progress .weekbar.on i{height:66px!important}
+#progress .weekbar:not(.on) i{height:26px!important}
+#anaRows{flex:1;align-content:space-evenly}
+#progress .anaRow{padding:8px 0;font-size:13.5px}
+#progress .stat.savedStat{cursor:pointer}
+#progress .stat.savedStat span{color:var(--blue);font-weight:800}
+#progress .stat.savedStat:active{transform:translateY(2px)}
+/* analysis rows stacked */
+#anaRows{display:block}
+#progress .anaRow{padding:5px 0;font-size:13px}
+#progress .analysisCard .weekbars{height:58px;margin-top:6px}
+#progress .weekbar.on i{height:40px!important}
+#progress .weekbar:not(.on) i{height:18px!important}
+#progress .skillRow{margin:3px 0}
+#anaSuggest{font-size:12px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -700,6 +773,7 @@ function openVocabSection(id){
     'aiVocabPanel',
     'libraryPanel',
     'addWordPanel',
+    'savedPanel',
     'gamesPanel'
   ];
 
@@ -730,6 +804,7 @@ function backToVocab(){
     'aiVocabPanel',
     'libraryPanel',
     'addWordPanel',
+    'savedPanel',
     'gamesPanel'
   ];
 
@@ -1871,7 +1946,7 @@ if ('serviceWorker' in navigator) {
   var mode='auto', queue=[], idx=0, timer=null, secs=0, answered=false;
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function pool(){
-    var saved=(typeof state!=='undefined'&&state.words)?state.words.map(function(w){return{en:w.w,vi:w.m};}):[];
+    var saved=(typeof state!=='undefined'&&state.words)?state.words.map(function(w){return{en:w.w,vi:w.m,category:w.category,context:w.context,usage:w.usage,example:w.example,exampleMeaning:w.exampleMeaning};}):[];
     return shuffle(saved.concat(bank));
   }
   window.setDailyMode=function(m,btn){
@@ -1908,7 +1983,7 @@ if ('serviceWorker' in navigator) {
     if(cur.type==='review'){
       body.innerHTML='<p class="muted">Anh còn nhớ nghĩa câu này không?</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
         +'<button class="btn light" onclick="speakEnglish(\''+cur.item.en.replace(/'/g,"\\'")+'\')">🔊 Nghe</button> '
-        +'<button class="btn secondary" id="revealBtn">Xem nghĩa</button><div id="dailyMeaning" class="phrase" style="display:none;margin-top:12px"><div class="vi">'+esc(cur.item.vi)+'</div></div>';
+        +'<button class="btn secondary" id="revealBtn">Xem nghĩa</button><div id="dailyMeaning" style="display:none;margin-top:12px">'+(window.richDetail?richDetail(cur.item):esc(cur.item.vi))+'</div>';
       document.getElementById('revealBtn').onclick=function(){document.getElementById('dailyMeaning').style.display='block';};
     }else if(cur.type==='new'){
       body.innerHTML='<p class="muted">Câu mới hôm nay, nghe và đọc theo nhé.</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
@@ -2387,6 +2462,169 @@ window.setDailyMode=function(m,btn){ if(origSet)origSet(m,btn); show('daily'); i
      out.innerHTML='<div class="libSec"><b>🤖 AI nhận xét</b>'+esc(data.reply)+'</div>';
    }catch(e){
      out.innerHTML='<div class="libSec">Lỗi kết nối AI: '+esc(e.message)+'</div>';
+   }
+ }
+})();
+</script>
+<script>
+(function(){
+ var card=document.querySelector('#conversationSlot .card');
+ if(!card||card.dataset.compact)return;
+ card.dataset.compact='1';
+ function byText(t){return Array.prototype.find.call(card.querySelectorAll('button'),function(b){return b.textContent.indexOf(t)>=0;});}
+ var sampleBtn=byText('Xem câu trả lời mẫu');
+ var voiceBtn=document.getElementById('voiceBtn');
+ var sendBtn=document.getElementById('sendReplyBtn');
+ var restartBtn=byText('Bắt đầu lại');
+ var reply=document.getElementById('reply');
+ var sample=document.getElementById('sampleAnswer');
+ var feedback=document.getElementById('conversationFeedback');
+ /* hide labels and tips */
+ card.querySelectorAll('label,.muted').forEach(function(el){
+   if(el.id!=='voiceStatus'&&!el.closest('.chat'))el.style.display='none';
+ });
+ if(sampleBtn)sampleBtn.textContent='💡 Câu mẫu';
+ if(voiceBtn)voiceBtn.textContent='🎙️ Nói';
+ if(sendBtn)sendBtn.textContent='Gửi ➤';
+ if(restartBtn)restartBtn.textContent='↻';
+ if(reply){reply.rows=1;reply.placeholder='Nhập hoặc nói câu trả lời...';}
+ var controls=document.createElement('div');controls.className='convControls';
+ var row1=document.createElement('div');row1.className='convRow';
+ var row2=document.createElement('div');row2.className='convRow';
+ [sampleBtn,voiceBtn].forEach(function(b){if(b){b.classList.add('grow');b.style.margin='0';row1.appendChild(b);}});
+ if(restartBtn){restartBtn.style.margin='0';restartBtn.title='Bắt đầu lại hội thoại';row1.appendChild(restartBtn);}
+ if(reply)row2.appendChild(reply);
+ if(sendBtn){sendBtn.style.margin='0';row2.appendChild(sendBtn);}
+ if(sample)controls.appendChild(sample);
+ if(feedback)controls.appendChild(feedback);
+ controls.appendChild(row1);controls.appendChild(row2);
+ card.appendChild(controls);
+ /* auto scroll chat to bottom when new bubble added */
+ var chat=document.getElementById('chat');
+ if(chat&&window.MutationObserver){
+   new MutationObserver(function(){chat.scrollTop=chat.scrollHeight;}).observe(chat,{childList:true});
+ }
+})();
+</script>
+<script>
+(function(){
+ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ var CTX={Production:'Dùng trong nhà máy khi nói về dây chuyền, máy móc, sản lượng.',Quality:'Dùng khi kiểm tra chất lượng, báo cáo lỗi, họp cải tiến.',Management:'Dùng trong họp, giao việc, báo cáo tiến độ.', 'Daily Life':'Dùng trong sinh hoạt hằng ngày.',Travel:'Dùng khi đi lại, đặt phòng, gọi món, hỏi đường.',Safety:'Dùng trong huấn luyện an toàn và báo cáo nguy cơ.',Maintenance:'Dùng khi máy sự cố, gọi bảo trì.',Logistics:'Dùng ở kho, giao nhận hàng.',Office:'Dùng trong email và văn phòng.',Customer:'Dùng khi trao đổi với khách hàng.',Health:'Dùng khi nói về sức khỏe.',Technology:'Dùng về điện thoại, ứng dụng, máy tính.'};
+ window.richDetail=function(item){
+   var w=item.en||item.w||'', vi=item.vi||item.m||'';
+   var isSentence=/[.!?]$/.test(w.trim())||w.split(' ').length>=5;
+   var ctx=item.context||CTX[item.category]||(isSentence?'Câu hoàn chỉnh dùng trong giao tiếp công việc hằng ngày, nói nguyên câu khi gặp đúng tình huống.':'Dùng trong công việc và giao tiếp hằng ngày.');
+   var usage=item.usage||(isSentence?'Học cả câu như một mẫu cố định. Đọc to 3 lần, rồi thay một chi tiết trong câu bằng tình huống của anh.':(w.split(' ').length>=2?'Cụm cố định, học cả cụm, đừng dịch từng từ. Đặt vào câu ví dụ bên dưới.':'Từ đơn, nghe mẫu rồi đọc lại 3 lần để nhớ âm.'));
+   var ex=item.example||(isSentence?w:'We need to focus on '+w+' today.');
+   return '<div class="phrase" style="margin-top:0"><div class="vi" style="font-size:15px;color:var(--ink)"><b>'+esc(vi)+'</b></div></div>'
+    +'<div class="libSec"><b>📍 Ngữ cảnh dùng</b>'+esc(ctx)+'</div>'
+    +'<div class="libSec"><b>🧩 Cách dùng</b>'+esc(usage)+'</div>'
+    +'<div class="libSec"><b>✍️ Câu mẫu</b><span class="ex">'+esc(ex)+'</span>'
+    +(item.exampleMeaning?'<br><span class="muted">'+esc(item.exampleMeaning)+'</span>':'')
+    +' <button class="btn light" style="padding:5px 10px" onclick="speakEnglish(this.dataset.s)" data-s="'+esc(ex).replace(/"/g,'&quot;')+'">🔊</button></div>';
+ };
+ /* Daily Game / AI cards: Back should skip the 15-minute tab */
+ document.querySelectorAll('#daily .mode').forEach(function(b){
+   var oc=b.getAttribute('onclick')||'';
+   var m=oc.match(/show\('(games|speaking)'\)/);
+   if(!m)return;
+   b.removeAttribute('onclick');
+   b.addEventListener('click',function(){
+     show(m[1]);
+   });
+ });
+ /* Progress insight: skill analysis */
+ function insight(){
+   var sug=document.getElementById('anaSuggest'); if(!sug)return;
+   var words=state.words||[], today=(typeof todayKey==='function')?todayKey():'';
+   var due=words.filter(function(x){return !x.nextReview||x.nextReview<=today;}).length;
+   var mastered=words.filter(function(x){return (Number(x.reviewLevel)||0)>=3;}).length;
+   var week=0; try{week=getWeekDays();}catch(e){}
+   var skills=[
+     ['📚 Từ vựng',words.length?Math.round(mastered/words.length*100):0,'lưu thêm từ trong Thư viện và chơi Game ghi nhớ'],
+     ['🧩 Xếp câu',Math.round(Math.min(6,Number(state.builderDone)||0)/6*100),'luyện Sentence Builder ở trang chủ'],
+     ['📖 Bài học',Math.min(100,(state.lessons||[]).length*50),'hoàn thành bài học hôm nay ở trang chủ'],
+     ['🔁 Ôn đúng hạn',words.length?Math.round((words.length-due)/words.length*100):100,'vào Ôn sắp quên trong tab 15 phút'],
+     ['🔥 Đều đặn',Math.min(100,Math.round(week/5*100)),'học phiên 15 phút mỗi ngày để giữ chuỗi']
+   ];
+   var weak=skills.slice().sort(function(a,b){return a[1]-b[1];})[0];
+   sug.innerHTML=skills.map(function(s){
+     return '<div class="skillRow'+(s===weak?' weak':'')+'"><span>'+s[0]+'</span><div class="track"><div class="fill" style="width:'+s[1]+'%;background:'+(s===weak?'#d94f3d':'var(--mint)')+'"></div></div><b>'+s[1]+'%</b></div>';
+   }).join('')
+   +'<div style="margin-top:8px">⚠️ <b>Kỹ năng yếu nhất: '+weak[0]+' ('+weak[1]+'%)</b>. Anh nên '+weak[2]+'.'
+   +(due>0?' Hiện có <b>'+due+' từ đến hạn ôn</b>, xử lý trước để không quên.':' Không có từ quá hạn ôn, rất tốt.')
+   +'</div>';
+   var title=sug.closest('.card').querySelector('b');
+   if(title)title.textContent='💡 Insight: kỹ năng nào cần cải thiện';
+ }
+ var origStats=window.renderStats;
+ if(origStats)window.renderStats=function(){origStats(); try{insight();}catch(e){}};
+ /* Recent words card opens the saved word list */
+ var recent=document.getElementById('anaRecent');
+ if(recent){
+   var card=recent.closest('.card');
+   if(card){
+     card.title='Bấm để xem sổ từ vựng';
+     var head=card.querySelector('b');
+     if(head)head.textContent='🕘 Từ mới lưu gần đây ›';
+     card.addEventListener('click',function(){
+       show('vocab');
+       if(typeof openVocabSection==='function')openVocabSection('savedPanel');
+       setTimeout(function(){var el=document.getElementById('wordList');if(el)el.scrollIntoView({behavior:'smooth'});},80);
+     });
+   }
+ }
+})();
+</script>
+<script>
+(function(){
+ /* Split saved-word list into its own panel */
+ var wordList=document.getElementById('wordList');
+ var addPanel=document.getElementById('addWordPanel');
+ if(wordList&&addPanel&&!document.getElementById('savedPanel')){
+   var card=wordList.closest('.card');
+   var panel=document.createElement('div');
+   panel.id='savedPanel'; panel.style.display='none'; panel.style.marginTop='14px';
+   if(card)panel.appendChild(card);
+   addPanel.parentNode.insertBefore(panel,addPanel.nextSibling);
+ }
+ /* Add 4th menu tile: Sổ từ vựng */
+ var menu=document.getElementById('vocabMenu');
+ if(menu&&menu.querySelectorAll('.tile').length===3){
+   var btn=document.createElement('button');
+   btn.className='tile';
+   btn.setAttribute('onclick',"openVocabSection('savedPanel')");
+   btn.innerHTML='<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h4"/></svg></div><b>Sổ từ vựng</b><span>Xem từ đã lưu</span>';
+   menu.appendChild(btn);
+   var addTile=menu.querySelectorAll('.tile')[2];
+   if(addTile){addTile.querySelector('b').textContent='Lưu từ vựng';addTile.querySelector('span').textContent='Tự thêm từ mới';}
+ }
+})();
+</script>
+<script>
+(function(){
+ var prog=document.getElementById('progress'); if(!prog)return;
+ /* tag cards */
+ var weekText=document.getElementById('weekText');
+ if(weekText){var g=weekText.closest('.card'); if(g)g.classList.add('goalCard');}
+ var bars=document.getElementById('weekBars');
+ if(bars){var a=bars.closest('.card'); if(a)a.classList.add('analysisCard');}
+ /* remove bottom recent-words card */
+ var recent=document.getElementById('anaRecent');
+ if(recent){var rc=recent.closest('.card'); recent.style.display='none'; prog.appendChild(recent); if(rc)rc.remove();}
+ /* top saved-words stat opens the notebook */
+ var saved=document.getElementById('wordsSaved');
+ if(saved){
+   var stat=saved.closest('.stat');
+   if(stat){
+     stat.classList.add('savedStat');
+     stat.title='Bấm để xem sổ từ vựng';
+     var label=stat.querySelector('span');
+     if(label)label.textContent='TỪ ĐÃ LƯU ›';
+     stat.addEventListener('click',function(){
+       show('vocab');
+       if(typeof openVocabSection==='function')openVocabSection('savedPanel');
+     });
    }
  }
 })();
