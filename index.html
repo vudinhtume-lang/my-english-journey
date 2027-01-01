@@ -9,26 +9,233 @@
 <title>MY ENGLISH JOURNEY</title>
 <style>
 :root{--navy:#17324d;--blue:#2d668b;--mint:#b9e5d5;--bg:#f4f7f8;--ink:#1d2d3b;--muted:#71808d;--line:#e4eaee;--white:#fff;--gold:#f2c879;--shadow:0 8px 26px rgba(22,48,70,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:88px}.hero{background:linear-gradient(135deg,#17324d,#285a79);color:white;padding:26px 20px 24px;border-radius:0 0 26px 26px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:11px;letter-spacing:2px;font-weight:800;color:#c4d8e6}.streak{font-size:12px;background:#ffffff1c;border:1px solid #ffffff30;padding:8px 11px;border-radius:30px}.hero h1{font-size:27px;line-height:1.18;margin:24px 0 5px}.tagline{color:#d6e5ef;font-size:14px}.progressbox{margin-top:22px;background:#ffffff16;border:1px solid #ffffff20;padding:14px;border-radius:16px}.progressrow{display:flex;justify-content:space-between;font-size:12px;color:#e1edf4;margin-bottom:9px}.track{height:8px;border-radius:20px;background:#ffffff30;overflow:hidden}.fill{height:100%;width:0;background:var(--mint);border-radius:20px;transition:.3s}.content{padding:20px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:5px 0 13px}.sectionhead h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}.lesson{background:linear-gradient(135deg,#fff,#f0f7f7);border-color:#dcebe7}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--blue)}.lesson h3{font-size:20px;margin:8px 0 5px}.lesson p{font-size:13px;color:var(--muted);margin:0 0 14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--navy);color:white;font-weight:700}.btn.secondary{background:#eaf1f5;color:var(--navy)}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{padding:15px;border-radius:16px;background:white;border:1px solid var(--line);text-align:left;min-height:110px;box-shadow:0 4px 14px #17324d08}.tile .ico{font-size:22px}.tile b{display:block;margin:9px 0 3px;font-size:14px}.tile span{font-size:11px;color:var(--muted)}.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--blue);font-weight:700;padding:0;margin:4px 0 15px}.phrase{background:#f3f7f9;border-radius:12px;padding:12px;margin:9px 0}.en{font-size:16px;font-weight:750;color:var(--navy)}.vi{font-size:12px;color:var(--muted);margin-top:4px}.pill{display:inline-block;font-size:10px;background:#e8f3ef;color:#27715c;padding:5px 8px;border-radius:20px;font-weight:800}.question{font-size:16px;font-weight:750;margin:10px 0}.wordbank,.answer{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;background:#f4f7f8;border-radius:12px;margin:10px 0}.word{border:1px solid #d8e1e7;background:white;padding:8px 11px;border-radius:9px;color:var(--navy);font-weight:650}.word.used{opacity:.3;pointer-events:none}.answer .word{background:#e6f3ee;border-color:#b9ddce}.feedback{font-size:13px;padding:10px;border-radius:10px;margin:10px 0;display:none}.feedback.good{display:block;background:#e9f6ef;color:#246447}.feedback.bad{display:block;background:#fff3e5;color:#89521b}.field{width:100%;padding:12px;border:1px solid #dbe4e9;border-radius:12px;font:inherit;margin:7px 0 12px;background:white}.chat{display:flex;flex-direction:column;gap:9px;margin:14px 0}.bubble{padding:11px 13px;border-radius:14px;max-width:88%;font-size:13px;line-height:1.5}.bot{background:#eef3f6;align-self:flex-start}.user{background:#dff1e9;align-self:flex-end}.muted{color:var(--muted);font-size:12px;line-height:1.5}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f3f7f8;border-radius:13px;padding:12px}.stat strong{font-size:21px;color:var(--navy);display:block}.stat span{font-size:10px;color:var(--muted)}.listitem{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:none;color:#82909a;padding:7px 2px;font-size:10px;font-weight:700;border-radius:10px}.nav button.active{background:#eaf2f5;color:var(--navy)}.nav i{font-style:normal;display:block;font-size:19px;margin-bottom:3px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}.notice{font-size:11px;color:#71808d;text-align:center;margin:20px 0 0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:88px}.hero{background:linear-gradient(135deg,#17324d,#285a79);color:white;padding:26px 20px 24px;border-radius:0 0 26px 26px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:11px;letter-spacing:2px;font-weight:800;color:#c4d8e6}.streak{font-size:12px;background:#ffffff1c;border:1px solid #ffffff30;padding:8px 11px;border-radius:30px}.hero h1{font-size:27px;line-height:1.18;margin:24px 0 5px}.tagline{color:#d6e5ef;font-size:14px}.progressbox{margin-top:22px;background:#ffffff16;border:1px solid #ffffff20;padding:14px;border-radius:16px}.progressrow{display:flex;justify-content:space-between;font-size:12px;color:#e1edf4;margin-bottom:9px}.track{height:8px;border-radius:20px;background:#ffffff30;overflow:hidden}.fill{height:100%;width:0;background:var(--mint);border-radius:20px;transition:.3s}.content{padding:20px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:5px 0 13px}.sectionhead h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}.lesson{background:linear-gradient(135deg,#fff,#f0f7f7);border-color:#dcebe7}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--blue)}.lesson h3{font-size:20px;margin:8px 0 5px}.lesson p{font-size:13px;color:var(--muted);margin:0 0 14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--navy);color:white;font-weight:700}.btn.secondary{background:#eaf1f5;color:var(--navy)}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{padding:15px;border-radius:16px;background:white;border:1px solid var(--line);text-align:left;min-height:110px;box-shadow:0 4px 14px #17324d08}.tile .ico{font-size:22px}.tile b{display:block;margin:9px 0 3px;font-size:14px}.tile span{font-size:11px;color:var(--muted)}.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--blue);font-weight:700;padding:0;margin:4px 0 15px}.phrase{background:#f3f7f9;border-radius:12px;padding:12px;margin:9px 0}.en{font-size:16px;font-weight:750;color:var(--navy)}.vi{font-size:12px;color:var(--muted);margin-top:4px}.pill{display:inline-block;font-size:10px;background:#e8f3ef;color:#27715c;padding:5px 8px;border-radius:20px;font-weight:800}.question{font-size:16px;font-weight:750;margin:10px 0}.wordbank,.answer{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;background:#f4f7f8;border-radius:12px;margin:10px 0}.word{border:1px solid #d8e1e7;background:white;padding:8px 11px;border-radius:9px;color:var(--navy);font-weight:650}.word.used{opacity:.3;pointer-events:none}.answer .word{background:#e6f3ee;border-color:#b9ddce}.feedback{font-size:13px;padding:10px;border-radius:10px;margin:10px 0;display:none}.feedback.good{display:block;background:#e9f6ef;color:#246447}.feedback.bad{display:block;background:#fff3e5;color:#89521b}.field{width:100%;padding:12px;border:1px solid #dbe4e9;border-radius:12px;font:inherit;margin:7px 0 12px;background:white}.chat{display:flex;flex-direction:column;gap:9px;margin:14px 0}.bubble{padding:11px 13px;border-radius:14px;max-width:88%;font-size:13px;line-height:1.5}.bot{background:#eef3f6;align-self:flex-start}.user{background:#dff1e9;align-self:flex-end}.muted{color:var(--muted);font-size:12px;line-height:1.5}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f3f7f8;border-radius:13px;padding:12px}.stat strong{font-size:21px;color:var(--navy);display:block}.stat span{font-size:10px;color:var(--muted)}.listitem{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-radius:24px 24px 0 0;box-shadow:0 -10px 28px rgba(23,50,77,.12);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:none;color:#82909a;padding:7px 2px;font-size:10px;font-weight:700;border-radius:10px}.nav button.active{background:#eaf2f5;color:var(--navy)}.nav i{font-style:normal;display:block;font-size:19px;margin-bottom:3px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}.notice{font-size:11px;color:#71808d;text-align:center;margin:20px 0 0}
 @media(min-width:650px){.hero{margin-top:18px;border-radius:24px}.content{padding:24px 28px}.app{padding-bottom:100px}}
+
+:root{--bg:#eef4f7;--ink:#17324d;--muted:#71808d;--line:#dfe9ee;--navy:#17324d;--blue:#285a79;--mint:#35b58a;--shadow:0 10px 28px rgba(23,50,77,.10)}
+body{background:linear-gradient(180deg,#dcebf2 0,#eef4f7 280px)}
+.app{max-width:760px;padding-bottom:112px}
+.hero{margin:14px 14px 0;border-radius:28px;padding:18px;background:radial-gradient(circle at 88% 8%,rgba(126,211,180,.55),transparent 34%),linear-gradient(135deg,#122a42,#285a79 68%,#2b7a78);box-shadow:0 18px 38px rgba(23,50,77,.25)}
+.greetrow{display:flex;align-items:center;gap:13px}
+.avatarwrap{position:relative;flex:0 0 auto}
+.avatar{width:62px;height:62px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#35b58a,#7ed3b4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;overflow:hidden;cursor:pointer;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatarbadge{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:#fff;color:#17324d;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}
+.greettext{flex:1;min-width:0}
+.greettext .hello{font-size:12px;color:#c4d8e6;font-weight:700;letter-spacing:.4px}
+.greettext .name{font-size:23px;font-weight:900;line-height:1.15;margin:2px 0;cursor:pointer}
+.greettext .sub{font-size:12px;color:#d6e5ef}
+.progressbox{margin-top:16px}
+.content{padding:16px 14px}
+.view.active{animation:fadeSlide .28s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.card{border-radius:22px;border:0;box-shadow:var(--shadow);padding:18px}
+.lesson{background:linear-gradient(135deg,#fff,#e9f7f1)}
+.lesson h3{font-size:23px}
+.btn{border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,#17324d,#285a79);box-shadow:0 8px 18px rgba(23,50,77,.22)}
+.grid{gap:12px}
+.tile{min-height:118px;border:0;border-radius:22px;padding:16px;color:#fff;box-shadow:0 12px 24px rgba(23,50,77,.16);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ico{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px}
+.tile b{font-size:15px;margin-top:11px}
+.tile span{color:rgba(255,255,255,.85);font-size:11px}
+#home .tile:nth-child(1){background:linear-gradient(135deg,#f59e0b,#f97316)}
+#home .tile:nth-child(2){background:linear-gradient(135deg,#2563eb,#06b6d4)}
+#home .tile:nth-child(3){background:linear-gradient(135deg,#7c3aed,#db2777)}
+#home .tile:nth-child(4){background:linear-gradient(135deg,#059669,#35b58a)}
+#vocabMenu .tile:nth-child(1){background:linear-gradient(135deg,#2563eb,#7c3aed)}
+#vocabMenu .tile:nth-child(2){background:linear-gradient(135deg,#f59e0b,#ef4444)}
+#vocabMenu .tile:nth-child(3){background:linear-gradient(135deg,#059669,#14b8a6)}
+#vocabMenu .tile:nth-child(4){background:linear-gradient(135deg,#db2777,#f97316)}
+#speaking .tile{background:linear-gradient(135deg,#285a79,#35b58a)}
+.tile:disabled{opacity:.55;filter:grayscale(.3)}
+.back{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:0 4px 14px rgba(23,50,77,.08);margin-bottom:16px}
+.phrase{border-radius:16px;background:#f0f6f8}
+
+.nav{width:100%;max-width:720px;margin:0 auto}
+.nav button{color:#a9c2d4;border-radius:19px;padding:8px 2px}
+.nav button.active{background:#fff;color:#17324d}
+.stat{background:linear-gradient(135deg,#eef6f9,#e6f5ef);border-radius:18px;padding:16px}
+.field{border-radius:14px;padding:13px}
+.bubble{border-radius:18px}
+.word{border-radius:12px;padding:10px 13px}
+@media(max-height:760px){.tile{min-height:104px}.hero{padding:15px}.avatar{width:54px;height:54px}}
+
+/* Korean-app style: raised blocks */
+:root{--ink:#141b3d;--muted:#5b657d;--line:#141b3d;--navy:#141b3d;--yellow:#f2c14e}
+body{background:#e9eef7}
+.hero{background:#141b3d;border:2.5px solid #141b3d;box-shadow:0 7px 0 rgba(20,27,61,.9);border-radius:28px}
+.streak{background:var(--yellow);color:#141b3d;border:0;font-weight:900}
+.avatar{border-color:#fff;background:var(--yellow);color:#141b3d}
+.progressbox{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.25)}
+.fill{background:var(--yellow)}
+.card{background:#fff;border:2.5px solid #141b3d;border-radius:26px;box-shadow:0 7px 0 #141b3d}
+.lesson{background:#fff}
+.btn{background:#141b3d;border:2.5px solid #141b3d;box-shadow:0 5px 0 rgba(20,27,61,.55);border-radius:16px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(20,27,61,.55)}
+.btn.light,.btn.secondary{background:#fff;color:#141b3d}
+.grid{grid-template-columns:1fr;gap:14px}
+.tile{display:flex;align-items:center;gap:15px;text-align:left;min-height:0;padding:17px 18px;background:#fff;border:2.5px solid #141b3d;border-radius:26px;box-shadow:0 7px 0 #141b3d;color:#141b3d}
+.tile:active{transform:translateY(4px);box-shadow:0 3px 0 #141b3d}
+.tile::after{content:"›";margin-left:auto;font-size:30px;font-weight:700;color:#141b3d;line-height:1}
+.tile .ico{flex:0 0 auto;width:56px;height:56px;border-radius:17px;color:#fff;display:flex;align-items:center;justify-content:center}
+.tile .ico svg{width:29px;height:29px}
+.tile b{font-size:17px;margin:0}
+.tile span{font-size:13px;color:var(--muted);margin-top:3px}
+#home .tile:nth-child(1),#home .tile:nth-child(2),#home .tile:nth-child(3),#home .tile:nth-child(4),
+#vocabMenu .tile:nth-child(1),#vocabMenu .tile:nth-child(2),#vocabMenu .tile:nth-child(3),#vocabMenu .tile:nth-child(4),
+#speaking .tile{background:#fff}
+#home .tile:nth-child(1) .ico{background:#d94f3d}
+#home .tile:nth-child(2) .ico{background:#2438a8}
+#home .tile:nth-child(3) .ico{background:#e9b949}
+#home .tile:nth-child(4) .ico{background:#1f8a70}
+#vocabMenu .tile:nth-child(1) .ico{background:#2438a8}
+#vocabMenu .tile:nth-child(2) .ico{background:#d94f3d}
+#vocabMenu .tile:nth-child(3) .ico{background:#1f8a70}
+#vocabMenu .tile:nth-child(4) .ico{background:#e9b949}
+#speaking .tile:nth-child(1) .ico{background:#d94f3d}
+#speaking .tile:nth-child(2) .ico{background:#2438a8}
+#speaking .tile:nth-child(3) .ico{background:#e9b949}
+#gamesPanel .tile .ico{background:#2438a8}
+#gamesPanel .tile:nth-child(1) .ico{background:#e9b949}
+.back{border:2.5px solid #141b3d;box-shadow:0 4px 0 #141b3d;font-weight:800;color:#141b3d}
+.phrase{background:#eef2fa;border:1.5px solid #d7deee}
+.pill{background:#eef2fa;color:#141b3d}
+.bottom{background:#141b3d;border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(20,27,61,.25)}
+.nav button{color:#c7cde0;font-weight:700}
+.nav button i svg{width:23px;height:23px}
+.nav button.active{background:var(--yellow);color:#141b3d;border-radius:20px}
+.stat{background:#fff;border:2.5px solid #141b3d;box-shadow:0 5px 0 #141b3d}
+.field{border:2px solid #c9d2e6;background:#fff}
+.word{border:2px solid #141b3d;box-shadow:0 3px 0 #141b3d;background:#fff;font-weight:700}
+
+/* Layout per screen */
+#home .grid,#vocabMenu,#gamesPanel .grid{grid-template-columns:1fr 1fr;gap:14px}
+#home .tile,#vocabMenu .tile,#gamesPanel .tile{flex-direction:column;align-items:flex-start;gap:0;min-height:132px;padding:16px}
+#home .tile::after,#vocabMenu .tile::after,#gamesPanel .tile::after{content:none}
+#home .tile b,#vocabMenu .tile b,#gamesPanel .tile b{margin-top:12px;font-size:15px;line-height:1.25}
+#home .tile span,#vocabMenu .tile span,#gamesPanel .tile span{margin-top:4px;font-size:12px;line-height:1.35}
+#gamesPanel .tile{min-height:118px}
+#speaking .grid{grid-template-columns:1fr}
+.hero{transition:opacity .2s}
+:root{--red:#d94f3d}
+.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mode{border:0;background:transparent;border-radius:16px;padding:12px 4px;color:#5b6b7d;font:inherit;cursor:pointer}
+.mode b{display:block;font-size:15px;color:var(--ink)}
+.mode span{font-size:12px}
+.mode.active{background:#2438a8}
+.mode.active b,.mode.active span{color:#fff}
+.stepRow{display:flex;align-items:center;gap:13px;background:#e9eff8;border-radius:18px;padding:14px;margin:10px 0}
+.stepRow>div{flex:1}
+.stepNum{width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.stepMin{background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.dailyStart{width:100%;background:linear-gradient(135deg,#d94f3d,#c73e2c);font-size:17px;padding:16px;margin-top:8px}
+.dailyEn{font-size:24px;font-weight:900;line-height:1.3;margin:8px 0}
+.quizOpt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border:2px solid var(--navy);border-radius:16px;background:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--navy)}
+.quizOpt.right{background:#dff2e4}.quizOpt.wrong{background:#fbe3df}
+.nav button{font-size:10px}
+
+.nav{grid-template-columns:repeat(6,1fr)!important;gap:2px}
+.nav button{padding:7px 1px;font-size:10px;white-space:nowrap;border-radius:16px}
+.nav button i svg{width:21px;height:21px}
+.bottom{padding-top:6px}
+.app{padding-bottom:96px}
+.dailyCard{background:linear-gradient(135deg,#d94f3d,#c73e2c);color:#fff;border:2.5px solid var(--navy);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--navy);margin:14px 0;cursor:pointer;width:100%;text-align:left;font:inherit}
+.dailyCard b{font-size:21px;display:block}
+.dailyCard span{opacity:.92;font-size:13px}
+.dailyCard .go{display:inline-block;margin-top:12px;background:#f2c14e;color:var(--navy);font-weight:900;border-radius:999px;padding:9px 16px}
+#vocabMenu .tile:nth-child(3){grid-column:span 2;min-height:96px}
+.weekbars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}
+.weekbar{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.weekbar i{display:block;margin:0 auto 6px;width:70%;border-radius:8px 8px 3px 3px;background:#d7e2ec;border:2px solid var(--navy)}
+.weekbar.on i{background:#f2c14e}
+.anaRow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.anaRow:last-child{border-bottom:0}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.matchBtn{padding:14px 8px;border:2px solid var(--navy);border-radius:16px;background:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--navy)}
+.matchBtn.sel{background:#f2c14e}.matchBtn.done{background:#dff2e4;opacity:.55;box-shadow:none}
+.chipWord{display:inline-block;margin:5px;padding:10px 14px;border:2px solid var(--navy);border-radius:12px;background:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+.chipWord.used{opacity:.3;box-shadow:none}
+/* Compact scale */
+body{font-size:15px}
+h2{font-size:22px!important}
+h3{font-size:17px}
+.card{padding:15px;border-radius:20px}
+.content{padding:13px 12px}
+.hero{padding:15px;border-radius:24px}
+.greettext .name{font-size:20px}
+.avatar{width:52px;height:52px}
+.tile{min-height:104px!important;padding:13px;border-radius:19px}
+.tile .ico{width:44px;height:44px;border-radius:14px}
+.tile b{font-size:14px!important}
+.tile span{font-size:11px!important}
+.lesson h3{font-size:20px}
+.btn{padding:11px 15px;font-size:15px}
+.dailyEn{font-size:20px}
+.dailyCard{padding:15px}.dailyCard b{font-size:18px}
+.mode b{font-size:13px}.mode{padding:9px 3px}
+.stepRow{padding:11px;margin:8px 0}
+.quizOpt{padding:12px;margin:7px 0}
+.phrase{padding:11px}
+.field{padding:11px}
+/* Lively game icons */
+#gamesPanel .tile{position:relative;overflow:hidden}
+#gamesPanel .tile .ico{width:56px;height:56px;border-radius:18px;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 5px 12px rgba(23,50,77,.18);transform:rotate(-3deg)}
+#gamesPanel .tile:nth-child(1) .ico{background:linear-gradient(135deg,#ffd66e,#ff9d5c)}
+#gamesPanel .tile:nth-child(2) .ico{background:linear-gradient(135deg,#ff8fa3,#e5484d)}
+#gamesPanel .tile:nth-child(3) .ico{background:linear-gradient(135deg,#7dd3fc,#2563eb)}
+#gamesPanel .tile:nth-child(4) .ico{background:linear-gradient(135deg,#c4b5fd,#7c3aed)}
+#gamesPanel .tile:nth-child(5) .ico{background:linear-gradient(135deg,#6ee7b7,#059669)}
+#gamesPanel .tile:nth-child(6) .ico{background:linear-gradient(135deg,#fda4af,#db2777)}
+#gamesPanel .tile::before{content:"";position:absolute;right:-22px;top:-22px;width:74px;height:74px;border-radius:50%;background:rgba(36,56,168,.07)}
+#gamePlay .card{margin-top:0!important}
+#gamePlay .matchBtn{padding:11px 6px}
+.back{display:none!important}
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.catTile{border:2.5px solid var(--navy);border-radius:20px;background:#fff;padding:15px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 5px 0 var(--navy);min-height:104px}
+.catTile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}
+.catTile .ci{font-size:30px;display:block}
+.catTile b{display:block;margin-top:8px;font-size:14px;line-height:1.3}
+.catTile span{font-size:12px;color:var(--muted)}
+.libWord{font-size:30px;font-weight:900;line-height:1.25;margin:14px 0 6px}
+.libNav{display:flex;gap:10px;margin-top:16px}
+.libNav .btn{flex:1}
+#conversationPlay .chat{max-height:38vh;overflow:auto}
+.libSec{background:#eef3f8;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.55}
+.libSec b{display:block;margin-bottom:3px}
+.libSec .ex{font-weight:700;color:var(--navy)}
+#libAIOut{white-space:pre-wrap}
+.libExpand{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="hero">
- <div class="top"><div class="brand">MY ENGLISH JOURNEY</div><div class="streak">🔥 <b id="streak">0</b> ngày học</div></div>
- <h1>Better Every Day.</h1><div class="tagline">Mỗi ngày một bước tiến. Tự tin nói tiếng Anh.</div>
+ <div class="greetrow">
+  <div class="avatarwrap">
+   <button class="avatar" id="avatarBtn" type="button" title="Chạm để đổi avatar"><span id="avatarInitial">T</span></button>
+   <span class="avatarbadge">✎</span>
+   <input type="file" id="avatarInput" accept="image/*" hidden>
+  </div>
+  <div class="greettext">
+   <div class="hello" id="greetingText">Chào anh</div>
+   <div class="name" id="displayName" title="Chạm để đổi tên hiển thị">anh Tú</div>
+   <div class="sub">Better Every Day · Mỗi ngày một bước tiến</div>
+  </div>
+  <div class="streak">🔥 <b id="streak">0</b> ngày</div>
+ </div>
  <div class="progressbox"><div class="progressrow"><span>TIẾN ĐỘ HỌC HÔM NAY</span><b id="progressText">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
 </header>
 <main class="content">
 <section class="view active" id="home">
- <div class="sectionhead"><h2>Chào mừng anh trở lại!</h2><span class="small" id="today"></span></div>
+ <div class="sectionhead"><h2>Dashboard hôm nay</h2><span class="small" id="today"></span></div>
  <div class="card lesson"><div class="eyebrow">BÀI HỌC HÔM NAY · 10 PHÚT</div><h3>Talk about your work</h3><p>Học cách giới thiệu công việc và mô tả một ngày làm việc.</p><button class="btn" onclick="show('lesson')">Bắt đầu bài học →</button></div>
- <div class="sectionhead"><h2>Luyện tập nhanh</h2><span class="small">Chọn một hoạt động</span></div>
+ <button class="dailyCard" onclick="show('daily')"><b>⏱️ 15 phút mỗi ngày</b><span>Ôn sắp quên · Học câu mới · Shadowing · Game kiểm tra. App tự dẫn hết phiên.</span><br><span class="go">Bắt đầu phiên →</span></button>
+<div class="sectionhead"><h2>Luyện tập nhanh</h2><span class="small">Chọn một hoạt động</span></div>
  <div class="grid">
-  <button class="tile" onclick="show('builder')"><div class="ico">🧩</div><b>Sentence Builder</b><span>Luyện sắp xếp câu</span></button>
-  <button class="tile" onclick="show('speaking')"><div class="ico">💬</div><b>Conversation Practice</b><span>Trò chuyện cùng AI không giới hạn</span></button>  <button class="tile" onclick="show('vocab')"><div class="ico">📚</div><b>My Vocabulary</b><span>Từ vựng của tôi</span></button>
-  <button class="tile" onclick="show('progress')"><div class="ico">📈</div><b>My Progress</b><span>Theo dõi tiến bộ</span></button>
+  <button class="tile" onclick="show('builder')"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></div><b>Sentence Builder</b><span>Luyện sắp xếp câu</span></button>
+  <button class="tile" onclick="show('speaking')"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div><b>Conversation Practice</b><span>Trò chuyện cùng AI không giới hạn</span></button>  <button class="tile" onclick="show('vocab')"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><b>My Vocabulary</b><span>Từ vựng của tôi</span></button>
+  <button class="tile" onclick="show('progress')"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><b>My Progress</b><span>Theo dõi tiến bộ</span></button>
  </div>
  <p class="notice">Học ít mỗi ngày, nhưng sử dụng được điều đã học.</p>
 </section>
@@ -58,17 +265,17 @@
   <b>Chọn tình huống luyện tập</b>
   <div class="grid" style="margin-top:12px">
    <button class="tile" onclick="startConversation(0)">
-    <div class="ico">👋</div>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
     <b>Self-introduction</b>
     <span>Giới thiệu bản thân</span>
    </button>
    <button class="tile" onclick="startConversation(1)">
-    <div class="ico">📋</div>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 12h6M9 16h4"/></svg></div>
     <b>Daily Meeting</b>
     <span>Cuộc họp đầu ca</span>
    </button>
    <button class="tile" onclick="startConversation(2)">
-    <div class="ico">🏭</div>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"/><path d="M7 17h.01M12 17h.01M17 17h.01"/></svg></div>
     <b>Production Problem</b>
     <span>Báo cáo vấn đề sản xuất</span>
    </button>
@@ -109,28 +316,24 @@
  <!-- 4 CHỨC NĂNG CHÍNH -->
  <div class="grid" id="vocabMenu" style="margin-top:16px">
   <button class="tile" onclick="openVocabSection('aiVocabPanel')">
-   <div class="ico">🤖</div>
+   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
    <b>AI Vocabulary Explorer</b>
    <span>Khám phá từ mới cùng AI</span>
   </button>
 
   <button class="tile" onclick="openVocabSection('libraryPanel')">
-   <div class="ico">📚</div>
+   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
    <b>Thư viện theo chủ đề</b>
    <span>Tra cứu từ vựng</span>
   </button>
 
   <button class="tile" onclick="openVocabSection('addWordPanel')">
-   <div class="ico">✍️</div>
+   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></div>
    <b>Thêm từ vựng</b>
    <span>Lưu từ mới cá nhân</span>
   </button>
 
-  <button class="tile" onclick="openVocabSection('gamesPanel')">
-   <div class="ico">🎮</div>
-   <b>Vocabulary Games</b>
-   <span>6 trò chơi ghi nhớ</span>
-  </button>
+  
  </div>
 
  <!-- 1. AI VOCABULARY EXPLORER -->
@@ -199,6 +402,12 @@
    <label class="small">Nghĩa tiếng Việt</label>
    <input class="field" id="newMeaning" placeholder="cải thiện năng suất">
 
+   <label class="small">Ngữ cảnh sử dụng</label>
+   <input class="field" id="newContext" placeholder="e.g. Khi báo cáo với sếp / Trong cuộc họp">
+   <label class="small">Giải thích cách dùng</label>
+   <input class="field" id="newUsage" placeholder="e.g. Dùng khi nói về trách nhiệm công việc">
+   <label class="small">Ví dụ</label>
+   <input class="field" id="newExample" placeholder="e.g. I am responsible for quality.">
    <button class="btn" onclick="addWord()">Lưu từ vựng</button>
   </div>
 
@@ -227,37 +436,38 @@
      <span>Lật thẻ ghi nhớ</span>
     </button>
 
-    <button class="tile" disabled>
+    <button class="tile" onclick="startGame('choose')">
      <div class="ico">🎯</div>
      <b>Choose the Meaning</b>
      <span>Chọn nghĩa đúng</span>
     </button>
 
-    <button class="tile" disabled>
-     <div class="ico">🔗</div>
+    <button class="tile" onclick="startGame('matching')">
+     <div class="ico">🧲</div>
      <b>Word Matching</b>
      <span>Nối từ với nghĩa</span>
     </button>
 
-    <button class="tile" disabled>
-     <div class="ico">✍️</div>
+    <button class="tile" onclick="startGame('fill')">
+     <div class="ico">✏️</div>
      <b>Fill in the Blank</b>
      <span>Điền từ còn thiếu</span>
     </button>
 
-    <button class="tile" disabled>
+    <button class="tile" onclick="startGame('listen')">
      <div class="ico">🎧</div>
      <b>Listen and Choose</b>
      <span>Nghe và chọn từ</span>
     </button>
 
-    <button class="tile" disabled>
+    <button class="tile" onclick="startGame('sentence')">
      <div class="ico">🧩</div>
      <b>Make a Sentence</b>
      <span>Sắp xếp thành câu</span>
     </button>
    </div>
 
+   <div id="gameArea"></div>
    <!-- FLASHCARDS -->
    <div id="flashcardGame" style="display:none;margin-top:16px">
     <div class="sectionhead">
@@ -297,6 +507,97 @@
    </div>
   </div>
  </div>
+</section>
+<section class="view" id="progress">
+ <button class="back" onclick="show('home')">← Trang chủ</button>
+ <div class="eyebrow">MY PROGRESS</div><h2>Tiến độ của anh</h2>
+ <p class="muted">Nhìn lại những bước tiến nhỏ mỗi ngày.</p>
+ <div class="statrow">
+  <div class="stat"><strong id="lessonsDone">0</strong><span>BÀI HỌC ĐÃ XONG</span></div>
+  <div class="stat"><strong id="wordsSaved">0</strong><span>TỪ ĐÃ LƯU</span></div>
+  <div class="stat"><strong id="daysDone">0</strong><span>NGÀY ĐÃ HỌC</span></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="progressrow" style="color:var(--ink)"><span><b>Mục tiêu tuần</b></span><b id="weekText">0 / 5 ngày</b></div>
+  <div class="track" style="background:#e3edf2"><div class="fill" id="weekFill" style="background:var(--mint)"></div></div>
+  <p class="muted">Học ít mỗi ngày, nhưng sử dụng được điều đã học.</p>
+ </div>
+<div class="card" style="margin-top:14px">
+ <b>📊 Phân tích tuần này</b>
+ <div class="weekbars" id="weekBars"></div>
+ <div id="anaRows" style="margin-top:8px"></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <b>🎯 Gợi ý cho anh</b>
+ <p class="muted" id="anaSuggest" style="margin-bottom:0"></p>
+</div>
+<div class="card" style="margin-top:14px">
+ <b>🕘 Từ mới lưu gần đây</b>
+ <div id="anaRecent"></div>
+</div>
+</section>
+<section class="view" id="daily">
+ <button class="back" onclick="show('home')">← Trang chủ</button>
+ <div class="eyebrow">DAILY SESSION</div><h2>15 phút mỗi ngày</h2>
+ <div class="card" style="padding:10px">
+  <div class="modegrid">
+   <button class="mode active" onclick="setDailyMode('auto',this)"><b>15 phút</b><span>tự dẫn</span></button>
+   <button class="mode" onclick="setDailyMode('review',this)"><b>Ôn sắp quên</b><span>câu đến hạn</span></button>
+   <button class="mode" onclick="setDailyMode('shadow',this)"><b>Shadowing</b><span>nghe–nhại</span></button>
+   <button class="mode" onclick="show('speaking')"><b>Hội thoại AI</b><span>đóng vai</span></button>
+   <button class="mode" onclick="setDailyMode('quiz',this)"><b>Test nhanh</b><span>kiểm tra</span></button>
+   <button class="mode" onclick="show('games')"><b>Game</b><span>ghi nhớ</span></button>
+  </div>
+ </div>
+ <div id="dailyPlan">
+  <div class="card">
+   <p class="muted" style="margin-top:0">Anh chỉ bấm bắt đầu, app tự dẫn hết phiên — không phải chọn học gì nữa.</p>
+   <div class="stepRow"><span class="stepNum">1</span><div><b>Ôn câu sắp quên</b><br><span class="muted">Nhớ lại trước khi xem nghĩa</span></div><span class="stepMin">3 phút</span></div>
+   <div class="stepRow"><span class="stepNum">2</span><div><b>Học câu mới</b><br><span class="muted">Câu dùng trong công việc hằng ngày</span></div><span class="stepMin">5 phút</span></div>
+   <div class="stepRow"><span class="stepNum">3</span><div><b>Shadowing nghe–nhại</b><br><span class="muted">Nghe chậm, nghe thường, rồi nói theo máy chấm</span></div><span class="stepMin">4 phút</span></div>
+   <div class="stepRow"><span class="stepNum">4</span><div><b>Game kiểm tra</b><br><span class="muted">Chọn nghĩa đúng cuối phiên</span></div><span class="stepMin">3 phút</span></div>
+   <button class="btn dailyStart" onclick="startDaily()">▶ Bắt đầu phiên 15 phút</button>
+  </div>
+ </div>
+ <div id="dailySession" style="display:none">
+  <div class="card">
+   <div class="sectionhead"><b id="dailyStepLabel"></b><span class="small" id="dailyTimer">00:00 / 15:00</span></div>
+   <div class="track" style="background:#e3edf2;margin:10px 0 16px"><div class="fill" id="dailyFill" style="background:var(--red)"></div></div>
+   <div id="dailyBody"></div>
+   <div id="dailyFeedback" class="feedback"></div>
+   <button class="btn" id="dailyNext" style="width:100%;margin-top:14px" onclick="nextDaily()">Tiếp theo →</button>
+  </div>
+ </div>
+</section>
+<section class="view" id="games">
+ <button class="back" onclick="show('home')">← Trang chủ</button>
+ <div class="eyebrow">VOCABULARY GAMES</div><h2>Game ghi nhớ</h2>
+ <p class="muted">Luyện với những từ anh đã lưu trong sổ từ vựng.</p>
+ <div id="gamesSlot"></div>
+</section>
+<section class="view" id="gamePlay">
+ <button class="back" onclick="show('games')">← Tất cả trò chơi</button>
+ <div id="gamePlaySlot"></div>
+</section>
+<section class="view" id="conversationPlay">
+ <div class="eyebrow">CONVERSATION PRACTICE</div>
+ <div id="conversationSlot"></div>
+</section>
+<section class="view" id="libraryPlay">
+ <div class="eyebrow" id="libCatLabel">THƯ VIỆN</div>
+ <div class="card" id="libCard"></div>
+</section>
+</main>
+<nav class="bottom"><div class="nav">
+<button data-view="home" class="active" onclick="show('home')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i>Trang chủ</button>
+<button data-view="lesson" onclick="show('lesson')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></i>Bài học</button>
+<button data-view="daily" onclick="show('daily')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></i>15 phút</button>
+
+<button data-view="speaking" onclick="show('speaking')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></i>Hội thoại</button>
+<button data-view="games" onclick="show('games')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><path d="M16 11h.01M18.5 13.5h.01"/></svg></i>Trò chơi</button>
+
+<button data-view="vocab" onclick="show('vocab')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></i>Từ vựng</button>
+</div></nav>
 <script>
 function openVocabSection(id){
   const menu=document.getElementById('vocabMenu');
@@ -409,6 +710,7 @@ function markDay(){
 }
 function show(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ var hero=document.querySelector('.hero'); if(hero)hero.style.display=(id==='home')?'':'none';
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  if(id==='vocab'){
  renderLibrary();
@@ -1104,7 +1406,12 @@ async function generateLibraryWords(category){
     id:'lib_'+Date.now()+'_'+i,
     c:category,
     w:word,
-    m:item.meaning||''
+    m:item.meaning||'',
+    example:item.example||'',
+    exampleMeaning:item.exampleMeaning||'',
+    context:item.context||'',
+    usage:item.usage||'',
+    phonetic:item.phonetic||''
    });
 
    added++;
@@ -1160,6 +1467,9 @@ function addWord(){
  }
    state.words.unshift({
    w,m,
+   context:document.getElementById('newContext').value.trim(),
+   usage:document.getElementById('newUsage').value.trim(),
+   example:document.getElementById('newExample').value.trim(),
    category:'My Words',
    source:'Manual',
    reviewLevel:0,
@@ -1167,6 +1477,7 @@ function addWord(){
   });
  document.getElementById('newWord').value='';
  document.getElementById('newMeaning').value='';
+ ['newContext','newUsage','newExample'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
  persist();
  renderWords();
 }
@@ -1221,7 +1532,7 @@ function renderWords(){
  style="border:0;background:#e8f1ff;border-radius:20px;padding:4px 8px;margin-left:5px;font-size:15px">
  🔊
 </button>
-    <div class="muted">${shown?escapeHtml(x.m):'Nghĩa tiếng Việt đang được ẩn'}</div>
+    <div class="muted">${shown?escapeHtml(x.m):'Nghĩa tiếng Việt đang được ẩn'}</div>${shown&&x.context?`<div class="small">📍 ${escapeHtml(x.context)}</div>`:''}${shown&&x.usage?`<div class="small">💡 ${escapeHtml(x.usage)}</div>`:''}${shown&&x.example?`<div class="small">✍️ ${escapeHtml(x.example)}</div>`:''}
     <div class="small" style="margin-top:5px">${isDue?'📌 Đến hạn ôn':'Ôn tiếp: '+formatReviewDate(x.nextReview)}</div>
     <button class="btn light" style="margin-top:7px;padding:7px 10px" onclick="toggleMeaning(${i})">${shown?'Ẩn nghĩa':'Hiện nghĩa'}</button>
     ${shown?`<div style="margin-top:7px"><button class="btn" style="padding:7px 10px" onclick="reviewWord(${i},true)">Đã nhớ</button> <button class="btn secondary" style="padding:7px 10px" onclick="reviewWord(${i},false)">Chưa nhớ</button></div>`:''}
@@ -1402,5 +1713,588 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js');
   });
 }
+</script>
+
+<script>
+(function(){
+ const h=new Date().getHours();
+ const g=h<11?'Chào buổi sáng':h<14?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối';
+ document.getElementById('greetingText').textContent=g+',';
+ const nameEl=document.getElementById('displayName');
+ const savedName=localStorage.getItem('mej_display_name');
+ if(savedName)nameEl.textContent=savedName;
+ nameEl.addEventListener('click',()=>{
+   const n=prompt('Tên hiển thị trong app:',nameEl.textContent);
+   if(n&&n.trim()){nameEl.textContent=n.trim();localStorage.setItem('mej_display_name',n.trim());}
+ });
+ const btn=document.getElementById('avatarBtn'),input=document.getElementById('avatarInput');
+ function setAvatar(data){btn.innerHTML='';const img=document.createElement('img');img.src=data;img.alt='Avatar';btn.appendChild(img);}
+ const savedAvatar=localStorage.getItem('mej_avatar');
+ if(savedAvatar)setAvatar(savedAvatar);
+ btn.addEventListener('click',()=>input.click());
+ input.addEventListener('change',()=>{
+   const file=input.files&&input.files[0];if(!file)return;
+   const reader=new FileReader();
+   reader.onload=()=>{
+     const img=new Image();
+     img.onload=()=>{
+       const size=320,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+       const ctx=canvas.getContext('2d'),scale=Math.max(size/img.width,size/img.height);
+       const w=img.width*scale,hh=img.height*scale;
+       ctx.drawImage(img,(size-w)/2,(size-hh)/2,w,hh);
+       const data=canvas.toDataURL('image/jpeg',0.85);
+       try{localStorage.setItem('mej_avatar',data);}catch(e){}
+       setAvatar(data);
+     };
+     img.src=reader.result;
+   };
+   reader.readAsDataURL(file);
+ });
+})();
+</script>
+<script>
+/* ===== 15 phut moi ngay + Game tab + Android back ===== */
+(function(){
+  // Move games panel into its own view
+  var gp=document.getElementById('gamesPanel');
+  var slot=document.getElementById('gamesSlot');
+  if(gp&&slot){ slot.appendChild(gp); gp.style.display='block'; var bk=gp.querySelector('.back'); if(bk)bk.style.display='none'; }
+
+  var bank=[
+    {en:"I am responsible for production.",vi:"Tôi chịu trách nhiệm về sản xuất."},
+    {en:"Please check the quality again.",vi:"Vui lòng kiểm tra lại chất lượng."},
+    {en:"We need to improve productivity.",vi:"Chúng ta cần cải thiện năng suất."},
+    {en:"The machine stopped suddenly.",vi:"Máy dừng đột ngột."},
+    {en:"I will report to you right away.",vi:"Tôi sẽ báo cáo ngay cho anh/chị."},
+    {en:"How many products did we make today?",vi:"Hôm nay chúng ta làm được bao nhiêu sản phẩm?"},
+    {en:"Safety is our top priority.",vi:"An toàn là ưu tiên hàng đầu của chúng ta."},
+    {en:"Please speak more slowly.",vi:"Vui lòng nói chậm hơn."},
+    {en:"We are behind schedule.",vi:"Chúng ta đang chậm tiến độ."},
+    {en:"Let me confirm and get back to you.",vi:"Để tôi xác nhận rồi phản hồi lại."},
+    {en:"Good job, everyone. Keep it up!",vi:"Làm tốt lắm mọi người. Cố lên!"},
+    {en:"I usually start work at seven.",vi:"Tôi thường bắt đầu làm việc lúc 7 giờ."}
+  ];
+  var mode='auto', queue=[], idx=0, timer=null, secs=0, answered=false;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pool(){
+    var saved=(typeof state!=='undefined'&&state.words)?state.words.map(function(w){return{en:w.w,vi:w.m};}):[];
+    return shuffle(saved.concat(bank));
+  }
+  window.setDailyMode=function(m,btn){
+    mode=m;
+    document.querySelectorAll('.mode').forEach(function(b){b.classList.remove('active');});
+    if(btn)btn.classList.add('active');
+  };
+  window.startDaily=function(){
+    var p=pool(); queue=[];
+    if(mode==='auto'||mode==='review') p.slice(0,3).forEach(function(x){queue.push({type:'review',item:x});});
+    if(mode==='auto') p.slice(3,6).forEach(function(x){queue.push({type:'new',item:x});});
+    if(mode==='auto'||mode==='shadow') p.slice(6,9).forEach(function(x){queue.push({type:'shadow',item:x});});
+    if(mode==='auto'||mode==='quiz') p.slice(9,12).forEach(function(x){queue.push({type:'quiz',item:x});});
+    if(!queue.length) queue=p.slice(0,4).map(function(x){return{type:'review',item:x};});
+    idx=0; secs=0;
+    document.getElementById('dailyPlan').style.display='none';
+    document.getElementById('dailySession').style.display='block';
+    clearInterval(timer);
+    timer=setInterval(function(){secs++;var m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');
+      var el=document.getElementById('dailyTimer'); if(el)el.textContent=m+':'+s+' / 15:00';},1000);
+    renderDaily();
+  };
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function renderDaily(){
+    answered=false;
+    var fb=document.getElementById('dailyFeedback'); fb.textContent=''; fb.className='feedback';
+    var next=document.getElementById('dailyNext'); next.style.display='block';
+    next.textContent=(idx>=queue.length-1)?'Hoàn thành phiên ✓':'Tiếp theo →';
+    document.getElementById('dailyFill').style.width=Math.round(idx/queue.length*100)+'%';
+    if(idx>=queue.length){ finishDaily(); return; }
+    var cur=queue[idx], body=document.getElementById('dailyBody');
+    var labels={review:'Ôn câu sắp quên',new:'Học câu mới',shadow:'Shadowing nghe–nhại',quiz:'Game kiểm tra'};
+    document.getElementById('dailyStepLabel').textContent=labels[cur.type]+' · '+(idx+1)+'/'+queue.length;
+    if(cur.type==='review'){
+      body.innerHTML='<p class="muted">Anh còn nhớ nghĩa câu này không?</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
+        +'<button class="btn light" onclick="speakEnglish(\''+cur.item.en.replace(/'/g,"\\'")+'\')">🔊 Nghe</button> '
+        +'<button class="btn secondary" id="revealBtn">Xem nghĩa</button><div id="dailyMeaning" class="phrase" style="display:none;margin-top:12px"><div class="vi">'+esc(cur.item.vi)+'</div></div>';
+      document.getElementById('revealBtn').onclick=function(){document.getElementById('dailyMeaning').style.display='block';};
+    }else if(cur.type==='new'){
+      body.innerHTML='<p class="muted">Câu mới hôm nay, nghe và đọc theo nhé.</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
+        +'<div class="phrase"><div class="vi">'+esc(cur.item.vi)+'</div></div>'
+        +'<button class="btn light" style="margin-top:12px" onclick="speakEnglish(\''+cur.item.en.replace(/'/g,"\\'")+'\')">🔊 Nghe mẫu</button>';
+    }else if(cur.type==='shadow'){
+      body.innerHTML='<p class="muted">Nghe rồi nhại lại ngay, bấm mic để máy chấm.</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
+        +'<div class="phrase"><div class="vi">'+esc(cur.item.vi)+'</div></div>'
+        +'<button class="btn light" style="margin-top:12px" onclick="speakEnglish(\''+cur.item.en.replace(/'/g,"\\'")+'\')">🔊 Nghe mẫu</button> '
+        +'<button class="btn secondary" style="margin-top:12px" id="shadowMic">🎙️ Nói theo</button>';
+      document.getElementById('shadowMic').onclick=function(){ shadowCheck(cur.item.en); };
+    }else{
+      var opts=shuffle([cur.item].concat(shuffle(bank).filter(function(x){return x.vi!==cur.item.vi;}).slice(0,2)));
+      body.innerHTML='<p class="muted">Câu này nghĩa là gì?</p><div class="dailyEn">'+esc(cur.item.en)+'</div>'
+        +opts.map(function(o){return '<button class="quizOpt" data-vi="'+esc(o.vi)+'">'+esc(o.vi)+'</button>';}).join('');
+      body.querySelectorAll('.quizOpt').forEach(function(b){
+        b.onclick=function(){
+          if(answered)return; answered=true;
+          var ok=b.dataset.vi===cur.item.vi;
+          b.classList.add(ok?'right':'wrong');
+          if(!ok)body.querySelectorAll('.quizOpt').forEach(function(x){if(x.dataset.vi===cur.item.vi)x.classList.add('right');});
+          fb.className='feedback '+(ok?'good':'bad');
+          fb.textContent=ok?'Đúng rồi anh!':'Chưa đúng, đáp án xanh lá mới là nghĩa đúng nhé.';
+        };
+      });
+    }
+  }
+  function shadowCheck(target){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var fb=document.getElementById('dailyFeedback');
+    if(!SR){fb.className='feedback bad';fb.textContent='Máy chưa hỗ trợ nhận giọng nói, anh cứ nói theo thành tiếng nhé.';return;}
+    var rec=new SR(); rec.lang='en-US'; rec.interimResults=false;
+    fb.className='feedback'; fb.textContent='Đang nghe anh nói...';
+    rec.onresult=function(e){
+      var heard=e.results[0][0].transcript;
+      var norm=function(t){return t.toLowerCase().replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean);};
+      var tw=norm(target), hw=norm(heard);
+      var hit=tw.filter(function(w){return hw.indexOf(w)>=0;}).length;
+      var pct=Math.round(hit/tw.length*100);
+      fb.className='feedback '+(pct>=70?'good':'bad');
+      fb.textContent='Máy nghe: "'+heard+'" · Đúng khoảng '+pct+'%'+(pct>=70?', tốt lắm anh!':', anh nghe mẫu rồi thử lại nhé.');
+    };
+    rec.onerror=function(){fb.className='feedback bad';fb.textContent='Chưa nghe rõ, anh bấm mic thử lại nhé.';};
+    rec.start();
+  }
+  window.nextDaily=function(){ idx++; renderDaily(); };
+  function finishDaily(){
+    clearInterval(timer);
+    document.getElementById('dailyFill').style.width='100%';
+    document.getElementById('dailyStepLabel').textContent='Hoàn thành phiên 🎉';
+    document.getElementById('dailyBody').innerHTML='<div class="dailyEn">Tốt lắm anh!</div><p class="muted">Anh đã xong phiên hôm nay. Chuỗi ngày học đã được ghi nhận.</p>';
+    document.getElementById('dailyNext').style.display='none';
+    try{ if(typeof markDay==='function')markDay(); if(typeof persist==='function')persist(); if(typeof renderStats==='function')renderStats(); }catch(e){}
+  }
+
+  /* Android back button via History API */
+  var origShow=window.show, current='home', fromPop=false;
+  window.show=function(id){
+    origShow(id);
+    if(id==='games'){var gp2=document.getElementById('gamesPanel'); if(gp2)gp2.style.display='block';}
+    document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('active',b.dataset.view===id);});
+    if(!fromPop&&id!==current){ history.pushState({view:id},'', '#'+id); }
+    current=id;
+  };
+  var origOpen=window.openVocabSection;
+  if(origOpen){ window.openVocabSection=function(id){
+    if(id==='gamesPanel'){ window.show('games'); return; }
+    origOpen(id);
+    if(!fromPop) history.pushState({view:'vocab',panel:id},'', '#vocab-'+id);
+    current='vocab';
+  };}
+  window.addEventListener('popstate',function(e){
+    var st=e.state||{view:'home'};
+    fromPop=true;
+    if(st.view==='vocab'&&st.panel){ origShow('vocab'); if(origOpen)origOpen(st.panel); current='vocab'; }
+    else{
+      if(st.view==='vocab'&&typeof backToVocab==='function')backToVocab();
+      window.show(st.view||'home');
+    }
+    fromPop=false;
+  });
+  history.replaceState({view:'home'},'', '#home');
+})();
+</script>
+<script>
+/* ===== Upgrade 2: analytics + 6 games + rich add-word ===== */
+(function(){
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pool(){
+    var saved=(state.words||[]).map(function(x){return{w:x.w,m:x.m,example:x.example||''};});
+    var lib=(typeof vocabularyLibrary!=='undefined'?vocabularyLibrary:[]).map(function(x){return{w:x.w,m:x.m,example:x.example||x.ex||''};});
+    var seen={},out=[];
+    saved.concat(lib).forEach(function(x){var k=x.w.toLowerCase();if(!seen[k]){seen[k]=1;out.push(x);}});
+    return out;
+  }
+
+  /* --- Analytics in My Progress --- */
+  window.renderAnalytics=function(){
+    var bars=document.getElementById('weekBars'); if(!bars)return;
+    var days=new Set(state.days||[]), names=['CN','T2','T3','T4','T5','T6','T7'], html='';
+    for(var i=6;i>=0;i--){
+      var d=new Date(); d.setDate(d.getDate()-i);
+      var key=d.toISOString().slice(0,10);
+      var on=days.has(key);
+      html+='<div class="weekbar'+(on?' on':'')+'"><i style="height:'+(on?72:22)+'px"></i>'+names[d.getDay()]+'<br>'+d.getDate()+'/'+(d.getMonth()+1)+'</div>';
+    }
+    bars.innerHTML=html;
+    var today=(typeof todayKey==='function')?todayKey():'';
+    var due=(state.words||[]).filter(function(x){return !x.nextReview||x.nextReview<=today;}).length;
+    var mastered=(state.words||[]).filter(function(x){return (Number(x.reviewLevel)||0)>=3;}).length;
+    var rows=[
+      ['🔥 Chuỗi ngày học',(typeof getStreak==='function'?getStreak():0)+' ngày'],
+      ['📖 Bài học đã hoàn thành',(state.lessons||[]).length+' bài'],
+      ['🧩 Sentence Builder',Math.min(6,Number(state.builderDone)||0)+' / 6 câu'],
+      ['📚 Tổng từ đã lưu',(state.words||[]).length+' từ'],
+      ['📌 Từ đến hạn ôn hôm nay',due+' từ'],
+      ['🏆 Từ đã thuộc chắc',mastered+' từ']
+    ];
+    document.getElementById('anaRows').innerHTML=rows.map(function(r){
+      return '<div class="anaRow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('');
+    var sug=document.getElementById('anaSuggest');
+    if(due>0)sug.textContent='Anh có '+due+' từ đến hạn ôn. Vào phiên 15 phút, chặng Ôn sắp quên sẽ xử lý trước cho anh.';
+    else if(!(state.words||[]).length)sug.textContent='Sổ từ còn trống. Anh lưu vài từ trong Thư viện theo chủ đề, game và phiên 15 phút sẽ cá nhân hoá theo từ của anh.';
+    else sug.textContent='Không có từ quá hạn ôn, rất tốt. Hôm nay anh học thêm câu mới trong phiên 15 phút nhé.';
+    var recent=(state.words||[]).slice(0,5);
+    document.getElementById('anaRecent').innerHTML=recent.length?recent.map(function(x){
+      return '<div class="anaRow"><span><b>'+esc(x.w)+'</b></span><span class="muted">'+esc(x.m)+'</span></div>';}).join('')
+      :'<p class="muted">Chưa có từ nào được lưu.</p>';
+  };
+  var origStats=window.renderStats;
+  if(origStats){window.renderStats=function(){try{origStats();}catch(e){} renderAnalytics();};}
+
+  /* --- 6 games --- */
+  var gType='', gQueue=[], gIdx=0, gScore=0, gAnswered=false, matchSel=null, matchLeft=0, sentPicked=[];
+  var titles={choose:'🎯 Choose the Meaning',matching:'🔗 Word Matching',fill:'✍️ Fill in the Blank',listen:'🎧 Listen and Choose',sentence:'🧩 Make a Sentence'};
+  window.startGame=function(type){
+    gType=type; gIdx=0; gScore=0;
+    var p=shuffle(pool());
+    if(type==='matching'){ gQueue=[p.slice(0,4)]; }
+    else if(type==='sentence'){ gQueue=p.filter(function(x){return x.w.trim().split(/\s+/).length>=2;}).slice(0,5); }
+    else gQueue=p.slice(0,5);
+    var fg=document.getElementById('flashcardGame'); if(fg)fg.style.display='none';
+    renderGame();
+    document.getElementById('gameArea').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  function gameShell(inner){
+    document.getElementById('gameArea').innerHTML='<div class="card" style="margin-top:16px">'
+      +'<div class="sectionhead"><b>'+titles[gType]+'</b><span class="small">Câu '+(gIdx+1)+'/'+gQueue.length+' · Điểm '+gScore+'</span></div>'
+      +inner+'<div id="gameFeedback" class="feedback"></div>'
+      +'<button class="btn" id="gameNext" style="width:100%;margin-top:14px;display:none">Câu tiếp theo →</button></div>';
+    var nx=document.getElementById('gameNext');
+    nx.onclick=function(){gIdx++; if(gIdx>=gQueue.length)finishGame(); else renderGame();};
+  }
+  function showNext(){var n=document.getElementById('gameNext'); if(n){n.style.display='block'; n.textContent=(gIdx>=gQueue.length-1)?'Xem kết quả 🏆':'Câu tiếp theo →';}}
+  function feedback(ok,msg){var f=document.getElementById('gameFeedback');f.className='feedback '+(ok?'good':'bad');f.textContent=msg;}
+  function options(item,field){
+    return shuffle([item].concat(shuffle(pool()).filter(function(x){return x[field]!==item[field];}).slice(0,2)));
+  }
+  function renderGame(){
+    gAnswered=false; matchSel=null; sentPicked=[];
+    var item=gQueue[gIdx];
+    if(gType==='choose'||gType==='listen'){
+      var opts=options(item,'m');
+      var head=gType==='choose'
+        ?'<p class="muted">Từ này nghĩa là gì?</p><div class="dailyEn">'+esc(item.w)+'</div>'
+        :'<p class="muted">Nghe rồi chọn nghĩa đúng.</p><button class="btn light" id="listenBtn">🔊 Nghe lại</button>';
+      gameShell(head+opts.map(function(o){return '<button class="quizOpt" data-v="'+esc(o.m)+'">'+esc(o.m)+'</button>';}).join(''));
+      if(gType==='listen'){ speakEnglish(item.w); document.getElementById('listenBtn').onclick=function(){speakEnglish(item.w);}; }
+      bindOpts(item.m);
+    }else if(gType==='fill'){
+      var clue=item.example&&item.example.toLowerCase().indexOf(item.w.toLowerCase())>=0
+        ? item.example.replace(new RegExp(item.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'______')
+        : '______ ('+esc(item.m)+')';
+      gameShell('<p class="muted">Điền từ còn thiếu. Gợi ý nghĩa: <b>'+esc(item.m)+'</b></p><div class="dailyEn" style="font-size:20px">'+esc(clue)+'</div>'
+        +'<input class="field" id="fillInput" placeholder="Gõ từ tiếng Anh...">'
+        +'<button class="btn secondary" id="fillCheck" style="margin-top:10px">Kiểm tra</button>');
+      document.getElementById('fillCheck').onclick=function(){
+        if(gAnswered)return; gAnswered=true;
+        var v=document.getElementById('fillInput').value.trim().toLowerCase();
+        var ok=v===item.w.toLowerCase(); if(ok)gScore++;
+        feedback(ok,ok?'Đúng rồi anh!':'Chưa đúng. Đáp án: '+item.w); showNext();
+      };
+    }else if(gType==='matching'){
+      var pairs=item; matchLeft=pairs.length;
+      var left=shuffle(pairs), right=shuffle(pairs);
+      gameShell('<p class="muted">Chạm một từ tiếng Anh rồi chạm nghĩa khớp với nó.</p><div class="matchGrid"><div>'
+        +left.map(function(x){return '<button class="matchBtn" data-side="en" data-w="'+esc(x.w)+'" style="width:100%;margin-bottom:10px">'+esc(x.w)+'</button>';}).join('')
+        +'</div><div>'
+        +right.map(function(x){return '<button class="matchBtn" data-side="vi" data-w="'+esc(x.w)+'" style="width:100%;margin-bottom:10px">'+esc(x.m)+'</button>';}).join('')
+        +'</div></div>');
+      document.querySelectorAll('.matchBtn').forEach(function(b){
+        b.onclick=function(){
+          if(b.classList.contains('done'))return;
+          if(b.dataset.side==='en'){
+            document.querySelectorAll('.matchBtn.sel').forEach(function(x){x.classList.remove('sel');});
+            b.classList.add('sel'); matchSel=b;
+          }else if(matchSel){
+            if(matchSel.dataset.w===b.dataset.w){
+              matchSel.classList.add('done'); b.classList.add('done'); matchSel.classList.remove('sel');
+              matchSel=null; matchLeft--; gScore++;
+              if(matchLeft<=0){feedback(true,'Khớp hết rồi anh!');showNext();}
+            }else{ feedback(false,'Chưa khớp, thử cặp khác nhé.'); }
+          }
+        };
+      });
+    }else if(gType==='sentence'){
+      var words=shuffle(item.w.split(/\s+/));
+      gameShell('<p class="muted">Sắp xếp thành cụm/câu đúng. Nghĩa: <b>'+esc(item.m)+'</b></p>'
+        +'<div class="answer" id="sentZone"><span class="muted">Chạm từng từ theo thứ tự</span></div>'
+        +'<div style="margin-top:12px">'+words.map(function(w,i){return '<button class="chipWord" data-w="'+esc(w)+'">'+esc(w)+'</button>';}).join('')+'</div>'
+        +'<button class="btn secondary" id="sentReset" style="margin-top:10px">Làm lại</button> '
+        +'<button class="btn" id="sentCheck" style="margin-top:10px">Kiểm tra</button>');
+      document.querySelectorAll('.chipWord').forEach(function(b){
+        b.onclick=function(){
+          if(b.classList.contains('used'))return;
+          b.classList.add('used'); sentPicked.push(b.dataset.w);
+          document.getElementById('sentZone').textContent=sentPicked.join(' ');
+        };
+      });
+      document.getElementById('sentReset').onclick=function(){renderGame();};
+      document.getElementById('sentCheck').onclick=function(){
+        if(gAnswered)return; gAnswered=true;
+        var ok=sentPicked.join(' ').toLowerCase()===item.w.toLowerCase(); if(ok)gScore++;
+        feedback(ok,ok?'Đúng thứ tự rồi anh!':'Chưa đúng. Đáp án: '+item.w); showNext();
+      };
+    }
+  }
+  function bindOpts(answer){
+    document.querySelectorAll('#gameArea .quizOpt').forEach(function(b){
+      b.onclick=function(){
+        if(gAnswered)return; gAnswered=true;
+        var ok=b.dataset.v===answer; if(ok)gScore++;
+        b.classList.add(ok?'right':'wrong');
+        if(!ok)document.querySelectorAll('#gameArea .quizOpt').forEach(function(x){if(x.dataset.v===answer)x.classList.add('right');});
+        feedback(ok,ok?'Đúng rồi anh!':'Chưa đúng, đáp án xanh lá mới đúng nhé.'); showNext();
+      };
+    });
+  }
+  function finishGame(){
+    document.getElementById('gameArea').innerHTML='<div class="card" style="margin-top:16px;text-align:center">'
+      +'<div class="dailyEn">🏆 '+gScore+' điểm</div><p class="muted">Anh đã xong ván '+titles[gType]+'.</p>'
+      +'<button class="btn" onclick="startGame(\''+gType+'\')">Chơi lại</button></div>';
+    try{ if(typeof markDay==='function')markDay(); if(typeof persist==='function')persist(); }catch(e){}
+  }
+  /* Flashcards fallback to library when no saved words */
+  var origFlash=window.startFlashcards;
+  window.startFlashcards=function(){
+    if(!(state.words||[]).length){
+      var p=shuffle(pool()).slice(0,10);
+      state.words=p.map(function(x){return{w:x.w,m:x.m,example:x.example,category:'Library',source:'Game',reviewLevel:0,nextReview:(typeof todayKey==='function'?todayKey():'')};});
+      try{persist();}catch(e){}
+    }
+    var ga=document.getElementById('gameArea'); if(ga)ga.innerHTML='';
+    origFlash();
+  };
+  try{renderAnalytics();}catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var slot=document.getElementById('gamePlaySlot');
+  ['gameArea','flashcardGame'].forEach(function(id){
+    var el=document.getElementById(id); if(el&&slot)slot.appendChild(el);
+  });
+  var origGame=window.startGame;
+  if(origGame)window.startGame=function(type){
+    var fg=document.getElementById('flashcardGame'); if(fg)fg.style.display='none';
+    show('gamePlay'); origGame(type); window.scrollTo(0,0);
+  };
+  var origFlash=window.startFlashcards;
+  if(origFlash)window.startFlashcards=function(){
+    var ga=document.getElementById('gameArea'); if(ga)ga.innerHTML='';
+    show('gamePlay'); origFlash(); window.scrollTo(0,0);
+  };
+})();
+</script>
+<script>
+(function(){
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  /* Conversation: scenario card -> own page */
+  var chat=document.getElementById('chat');
+  var slot=document.getElementById('conversationSlot');
+  if(chat&&slot){ var card=chat.closest('.card'); if(card)slot.appendChild(card); }
+  var origConv=window.startConversation;
+  if(origConv)window.startConversation=function(i){ origConv(i); show('conversationPlay'); window.scrollTo(0,0); };
+
+  /* Library: category selection instead of dropdown + long list */
+  var sel=document.getElementById('vocabCategory');
+  var list=document.getElementById('libraryList');
+  if(sel)sel.style.display='none';
+  if(list)list.style.display='none';
+  var grid=document.createElement('div'); grid.className='catGrid'; grid.id='catGrid';
+  if(list&&list.parentNode)list.parentNode.insertBefore(grid,list);
+  var icons={Production:'🏭',Quality:'🎯',Management:'👔','Daily Life':'🏠',Travel:'✈️'};
+  window.renderCatGrid=function(){
+    grid.innerHTML=Object.keys(vocabCategoryNames).map(function(c){
+      var n=getLibraryItems(c).length;
+      var name=vocabCategoryNames[c].replace(/^\S+\s/,'');
+      return '<button class="catTile" onclick="openLibraryCategory(\''+c+'\')"><span class="ci">'+(icons[c]||'📚')+'</span><b>'+esc(name)+'</b><span>'+n+' từ/cụm từ ›</span></button>';
+    }).join('');
+  };
+  var libItems=[],libIdx=0,libCat='';
+  window.openLibraryCategory=function(c){
+    libCat=c; libItems=getLibraryItems(c); libIdx=0;
+    document.getElementById('libCatLabel').textContent=vocabCategoryNames[c].toUpperCase();
+    show('libraryPlay'); renderLibWord();
+  };
+  window.libMove=function(d){
+    libIdx=Math.min(libItems.length-1,Math.max(0,libIdx+d)); renderLibWord();
+  };
+  function renderLibWord(){
+    var el=document.getElementById('libCard'); if(!el)return;
+    if(!libItems.length){el.innerHTML='<p class="muted">Chủ đề này chưa có từ.</p>';return;}
+    var x=libItems[libIdx];
+    var saved=(state.words||[]).some(function(y){return String(y.w).toLowerCase()===x.w.toLowerCase();});
+    el.innerHTML='<div class="sectionhead"><span class="pill">TỪ '+(libIdx+1)+' / '+libItems.length+'</span><span class="small">Vuốt ngang để chuyển</span></div>'
+      +'<div class="libWord">'+esc(x.w)+'</div>'
+      +'<div class="phrase"><div class="vi">'+esc(x.m)+'</div></div>'
+      +(x.example?'<p class="muted">✍️ '+esc(x.example)+'</p>':'')
+      +'<div class="libNav"><button class="btn light" id="libSpeak">🔊 Nghe</button>'
+      +'<button class="btn secondary" id="libSave">'+(saved?'✓ Đã lưu':'+ Lưu vào sổ')+'</button></div>'
+      +'<div class="libNav"><button class="btn light" onclick="libMove(-1)" '+(libIdx===0?'disabled':'')+'>← Từ trước</button>'
+      +'<button class="btn" onclick="libMove(1)" '+(libIdx>=libItems.length-1?'disabled':'')+'>Từ tiếp theo →</button></div>';
+    document.getElementById('libSpeak').onclick=function(){speakEnglish(x.w);};
+    document.getElementById('libSave').onclick=function(){ if(!saved){saveLibraryWord(x.id); renderLibWord(); renderCatGrid();} };
+  }
+  var tx=null;
+  document.addEventListener('touchstart',function(e){
+    if(document.getElementById('libraryPlay').classList.contains('active'))tx=e.touches[0].clientX;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null)return;
+    var dx=e.changedTouches[0].clientX-tx; tx=null;
+    if(Math.abs(dx)>50)libMove(dx<0?1:-1);
+  },{passive:true});
+  try{renderCatGrid();}catch(e){}
+})();
+</script>
+<script>
+(function(){
+var extra=[{"id": 1000, "c": "Production", "w": "assembly line", "m": "dây chuyền lắp ráp"}, {"id": 1001, "c": "Production", "w": "raw material", "m": "nguyên vật liệu"}, {"id": 1002, "c": "Production", "w": "finished product", "m": "thành phẩm"}, {"id": 1003, "c": "Production", "w": "work in progress", "m": "sản phẩm đang làm dở"}, {"id": 1004, "c": "Production", "w": "machine breakdown", "m": "máy hỏng"}, {"id": 1005, "c": "Production", "w": "downtime", "m": "thời gian dừng máy"}, {"id": 1006, "c": "Production", "w": "output", "m": "sản lượng"}, {"id": 1007, "c": "Production", "w": "target output", "m": "sản lượng mục tiêu"}, {"id": 1008, "c": "Production", "w": "shift", "m": "ca làm việc"}, {"id": 1009, "c": "Production", "w": "night shift", "m": "ca đêm"}, {"id": 1010, "c": "Production", "w": "overtime", "m": "làm thêm giờ"}, {"id": 1011, "c": "Production", "w": "production plan", "m": "kế hoạch sản xuất"}, {"id": 1012, "c": "Production", "w": "production schedule", "m": "lịch sản xuất"}, {"id": 1013, "c": "Production", "w": "capacity", "m": "công suất"}, {"id": 1014, "c": "Production", "w": "efficiency", "m": "hiệu suất"}, {"id": 1015, "c": "Production", "w": "bottleneck", "m": "điểm nghẽn"}, {"id": 1016, "c": "Production", "w": "changeover", "m": "chuyển đổi sản phẩm"}, {"id": 1017, "c": "Production", "w": "setup time", "m": "thời gian cài đặt máy"}, {"id": 1018, "c": "Production", "w": "operator", "m": "người vận hành máy"}, {"id": 1019, "c": "Production", "w": "supervisor", "m": "giám sát"}, {"id": 1020, "c": "Quality", "w": "defect", "m": "lỗi, khuyết tật"}, {"id": 1021, "c": "Quality", "w": "defect rate", "m": "tỷ lệ lỗi"}, {"id": 1022, "c": "Quality", "w": "inspection", "m": "kiểm tra"}, {"id": 1023, "c": "Quality", "w": "incoming inspection", "m": "kiểm tra đầu vào"}, {"id": 1024, "c": "Quality", "w": "final inspection", "m": "kiểm tra cuối"}, {"id": 1025, "c": "Quality", "w": "reject", "m": "từ chối, hàng loại"}, {"id": 1026, "c": "Quality", "w": "rework", "m": "làm lại"}, {"id": 1027, "c": "Quality", "w": "scrap", "m": "phế phẩm"}, {"id": 1028, "c": "Quality", "w": "root cause", "m": "nguyên nhân gốc rễ"}, {"id": 1029, "c": "Quality", "w": "corrective action", "m": "hành động khắc phục"}, {"id": 1030, "c": "Quality", "w": "preventive action", "m": "hành động phòng ngừa"}, {"id": 1031, "c": "Quality", "w": "standard", "m": "tiêu chuẩn"}, {"id": 1032, "c": "Quality", "w": "specification", "m": "thông số kỹ thuật"}, {"id": 1033, "c": "Quality", "w": "tolerance", "m": "dung sai"}, {"id": 1034, "c": "Quality", "w": "measurement", "m": "phép đo"}, {"id": 1035, "c": "Quality", "w": "calibration", "m": "hiệu chuẩn"}, {"id": 1036, "c": "Quality", "w": "sample", "m": "mẫu"}, {"id": 1037, "c": "Quality", "w": "sampling", "m": "lấy mẫu"}, {"id": 1038, "c": "Quality", "w": "audit", "m": "đánh giá, kiểm toán"}, {"id": 1039, "c": "Quality", "w": "complaint", "m": "khiếu nại"}, {"id": 1040, "c": "Management", "w": "meeting", "m": "cuộc họp"}, {"id": 1041, "c": "Management", "w": "agenda", "m": "chương trình họp"}, {"id": 1042, "c": "Management", "w": "deadline", "m": "hạn chót"}, {"id": 1043, "c": "Management", "w": "task", "m": "nhiệm vụ"}, {"id": 1044, "c": "Management", "w": "assign", "m": "giao việc"}, {"id": 1045, "c": "Management", "w": "follow up", "m": "theo dõi, đôn đốc"}, {"id": 1046, "c": "Management", "w": "report", "m": "báo cáo"}, {"id": 1047, "c": "Management", "w": "progress", "m": "tiến độ"}, {"id": 1048, "c": "Management", "w": "delay", "m": "chậm trễ"}, {"id": 1049, "c": "Management", "w": "priority", "m": "ưu tiên"}, {"id": 1050, "c": "Management", "w": "decision", "m": "quyết định"}, {"id": 1051, "c": "Management", "w": "approve", "m": "phê duyệt"}, {"id": 1052, "c": "Management", "w": "budget", "m": "ngân sách"}, {"id": 1053, "c": "Management", "w": "cost", "m": "chi phí"}, {"id": 1054, "c": "Management", "w": "teamwork", "m": "làm việc nhóm"}, {"id": 1055, "c": "Management", "w": "feedback", "m": "phản hồi"}, {"id": 1056, "c": "Management", "w": "performance", "m": "hiệu quả công việc"}, {"id": 1057, "c": "Management", "w": "training", "m": "đào tạo"}, {"id": 1058, "c": "Management", "w": "interview", "m": "phỏng vấn"}, {"id": 1059, "c": "Management", "w": "promote", "m": "thăng chức"}, {"id": 1060, "c": "Daily Life", "w": "wake up", "m": "thức dậy"}, {"id": 1061, "c": "Daily Life", "w": "brush my teeth", "m": "đánh răng"}, {"id": 1062, "c": "Daily Life", "w": "have breakfast", "m": "ăn sáng"}, {"id": 1063, "c": "Daily Life", "w": "go to work", "m": "đi làm"}, {"id": 1064, "c": "Daily Life", "w": "come home", "m": "về nhà"}, {"id": 1065, "c": "Daily Life", "w": "cook dinner", "m": "nấu bữa tối"}, {"id": 1066, "c": "Daily Life", "w": "wash the dishes", "m": "rửa bát"}, {"id": 1067, "c": "Daily Life", "w": "do the laundry", "m": "giặt quần áo"}, {"id": 1068, "c": "Daily Life", "w": "clean the house", "m": "dọn nhà"}, {"id": 1069, "c": "Daily Life", "w": "take a shower", "m": "tắm"}, {"id": 1070, "c": "Daily Life", "w": "go to bed", "m": "đi ngủ"}, {"id": 1071, "c": "Daily Life", "w": "watch TV", "m": "xem tivi"}, {"id": 1072, "c": "Daily Life", "w": "listen to music", "m": "nghe nhạc"}, {"id": 1073, "c": "Daily Life", "w": "read a book", "m": "đọc sách"}, {"id": 1074, "c": "Daily Life", "w": "call my family", "m": "gọi cho gia đình"}, {"id": 1075, "c": "Daily Life", "w": "buy groceries", "m": "mua đồ ăn"}, {"id": 1076, "c": "Daily Life", "w": "pay the bill", "m": "thanh toán hóa đơn"}, {"id": 1077, "c": "Daily Life", "w": "save money", "m": "tiết kiệm tiền"}, {"id": 1078, "c": "Daily Life", "w": "exercise", "m": "tập thể dục"}, {"id": 1079, "c": "Daily Life", "w": "relax", "m": "thư giãn"}, {"id": 1080, "c": "Travel", "w": "passport", "m": "hộ chiếu"}, {"id": 1081, "c": "Travel", "w": "ticket", "m": "vé"}, {"id": 1082, "c": "Travel", "w": "flight", "m": "chuyến bay"}, {"id": 1083, "c": "Travel", "w": "airport", "m": "sân bay"}, {"id": 1084, "c": "Travel", "w": "hotel", "m": "khách sạn"}, {"id": 1085, "c": "Travel", "w": "book a room", "m": "đặt phòng"}, {"id": 1086, "c": "Travel", "w": "check in", "m": "làm thủ tục nhận phòng"}, {"id": 1087, "c": "Travel", "w": "check out", "m": "trả phòng"}, {"id": 1088, "c": "Travel", "w": "luggage", "m": "hành lý"}, {"id": 1089, "c": "Travel", "w": "map", "m": "bản đồ"}, {"id": 1090, "c": "Travel", "w": "directions", "m": "chỉ đường"}, {"id": 1091, "c": "Travel", "w": "turn left", "m": "rẽ trái"}, {"id": 1092, "c": "Travel", "w": "turn right", "m": "rẽ phải"}, {"id": 1093, "c": "Travel", "w": "go straight", "m": "đi thẳng"}, {"id": 1094, "c": "Travel", "w": "bus stop", "m": "trạm xe buýt"}, {"id": 1095, "c": "Travel", "w": "taxi", "m": "xe taxi"}, {"id": 1096, "c": "Travel", "w": "restaurant", "m": "nhà hàng"}, {"id": 1097, "c": "Travel", "w": "menu", "m": "thực đơn"}, {"id": 1098, "c": "Travel", "w": "order food", "m": "gọi món"}, {"id": 1099, "c": "Travel", "w": "bill", "m": "hóa đơn"}, {"id": 1100, "c": "Safety", "w": "wear a helmet", "m": "đội mũ bảo hộ"}, {"id": 1101, "c": "Safety", "w": "safety shoes", "m": "giày bảo hộ"}, {"id": 1102, "c": "Safety", "w": "gloves", "m": "găng tay"}, {"id": 1103, "c": "Safety", "w": "mask", "m": "khẩu trang"}, {"id": 1104, "c": "Safety", "w": "earplugs", "m": "nút tai chống ồn"}, {"id": 1105, "c": "Safety", "w": "safety glasses", "m": "kính bảo hộ"}, {"id": 1106, "c": "Safety", "w": "warning sign", "m": "biển cảnh báo"}, {"id": 1107, "c": "Safety", "w": "danger", "m": "nguy hiểm"}, {"id": 1108, "c": "Safety", "w": "emergency", "m": "khẩn cấp"}, {"id": 1109, "c": "Safety", "w": "fire extinguisher", "m": "bình chữa cháy"}, {"id": 1110, "c": "Safety", "w": "exit", "m": "lối thoát"}, {"id": 1111, "c": "Safety", "w": "first aid", "m": "sơ cứu"}, {"id": 1112, "c": "Safety", "w": "injury", "m": "chấn thương"}, {"id": 1113, "c": "Safety", "w": "accident", "m": "tai nạn"}, {"id": 1114, "c": "Safety", "w": "be careful", "m": "hãy cẩn thận"}, {"id": 1115, "c": "Safety", "w": "follow the rules", "m": "tuân thủ quy định"}, {"id": 1116, "c": "Safety", "w": "lock out", "m": "khóa nguồn điện"}, {"id": 1117, "c": "Safety", "w": "electric shock", "m": "điện giật"}, {"id": 1118, "c": "Safety", "w": "slip and fall", "m": "trượt ngã"}, {"id": 1119, "c": "Safety", "w": "report a hazard", "m": "báo cáo mối nguy"}, {"id": 1120, "c": "Maintenance", "w": "repair", "m": "sửa chữa"}, {"id": 1121, "c": "Maintenance", "w": "replace", "m": "thay thế"}, {"id": 1122, "c": "Maintenance", "w": "spare part", "m": "phụ tùng"}, {"id": 1123, "c": "Maintenance", "w": "tool", "m": "dụng cụ"}, {"id": 1124, "c": "Maintenance", "w": "wrench", "m": "cờ lê"}, {"id": 1125, "c": "Maintenance", "w": "screwdriver", "m": "tua vít"}, {"id": 1126, "c": "Maintenance", "w": "bolt", "m": "bu lông"}, {"id": 1127, "c": "Maintenance", "w": "nut", "m": "đai ốc"}, {"id": 1128, "c": "Maintenance", "w": "screw", "m": "ốc vít"}, {"id": 1129, "c": "Maintenance", "w": "motor", "m": "động cơ"}, {"id": 1130, "c": "Maintenance", "w": "sensor", "m": "cảm biến"}, {"id": 1131, "c": "Maintenance", "w": "belt", "m": "dây đai"}, {"id": 1132, "c": "Maintenance", "w": "bearing", "m": "vòng bi"}, {"id": 1133, "c": "Maintenance", "w": "oil", "m": "dầu"}, {"id": 1134, "c": "Maintenance", "w": "grease", "m": "mỡ bôi trơn"}, {"id": 1135, "c": "Maintenance", "w": "leak", "m": "rò rỉ"}, {"id": 1136, "c": "Maintenance", "w": "noise", "m": "tiếng ồn bất thường"}, {"id": 1137, "c": "Maintenance", "w": "vibration", "m": "rung động"}, {"id": 1138, "c": "Maintenance", "w": "overheat", "m": "quá nhiệt"}, {"id": 1139, "c": "Maintenance", "w": "check the machine", "m": "kiểm tra máy"}, {"id": 1140, "c": "Logistics", "w": "warehouse", "m": "kho"}, {"id": 1141, "c": "Logistics", "w": "delivery", "m": "giao hàng"}, {"id": 1142, "c": "Logistics", "w": "shipment", "m": "lô hàng"}, {"id": 1143, "c": "Logistics", "w": "truck", "m": "xe tải"}, {"id": 1144, "c": "Logistics", "w": "forklift", "m": "xe nâng"}, {"id": 1145, "c": "Logistics", "w": "pallet", "m": "pa-lét"}, {"id": 1146, "c": "Logistics", "w": "box", "m": "thùng"}, {"id": 1147, "c": "Logistics", "w": "package", "m": "kiện hàng"}, {"id": 1148, "c": "Logistics", "w": "label", "m": "nhãn"}, {"id": 1149, "c": "Logistics", "w": "barcode", "m": "mã vạch"}, {"id": 1150, "c": "Logistics", "w": "inventory", "m": "tồn kho"}, {"id": 1151, "c": "Logistics", "w": "stock", "m": "hàng tồn"}, {"id": 1152, "c": "Logistics", "w": "loading", "m": "bốc hàng"}, {"id": 1153, "c": "Logistics", "w": "unloading", "m": "dỡ hàng"}, {"id": 1154, "c": "Logistics", "w": "supplier", "m": "nhà cung cấp"}, {"id": 1155, "c": "Logistics", "w": "customer order", "m": "đơn hàng của khách"}, {"id": 1156, "c": "Logistics", "w": "delivery date", "m": "ngày giao hàng"}, {"id": 1157, "c": "Logistics", "w": "on time", "m": "đúng hạn"}, {"id": 1158, "c": "Logistics", "w": "late delivery", "m": "giao hàng trễ"}, {"id": 1159, "c": "Logistics", "w": "damaged goods", "m": "hàng bị hư hỏng"}, {"id": 1160, "c": "Office", "w": "email", "m": "thư điện tử"}, {"id": 1161, "c": "Office", "w": "attach a file", "m": "đính kèm tệp"}, {"id": 1162, "c": "Office", "w": "send an email", "m": "gửi email"}, {"id": 1163, "c": "Office", "w": "reply", "m": "trả lời"}, {"id": 1164, "c": "Office", "w": "document", "m": "tài liệu"}, {"id": 1165, "c": "Office", "w": "print", "m": "in"}, {"id": 1166, "c": "Office", "w": "copy", "m": "sao chép"}, {"id": 1167, "c": "Office", "w": "sign", "m": "ký tên"}, {"id": 1168, "c": "Office", "w": "signature", "m": "chữ ký"}, {"id": 1169, "c": "Office", "w": "stamp", "m": "con dấu"}, {"id": 1170, "c": "Office", "w": "meeting room", "m": "phòng họp"}, {"id": 1171, "c": "Office", "w": "computer", "m": "máy tính"}, {"id": 1172, "c": "Office", "w": "password", "m": "mật khẩu"}, {"id": 1173, "c": "Office", "w": "internet", "m": "mạng internet"}, {"id": 1174, "c": "Office", "w": "phone call", "m": "cuộc gọi điện"}, {"id": 1175, "c": "Office", "w": "appointment", "m": "cuộc hẹn"}, {"id": 1176, "c": "Office", "w": "schedule", "m": "lịch trình"}, {"id": 1177, "c": "Office", "w": "note", "m": "ghi chú"}, {"id": 1178, "c": "Office", "w": "file", "m": "hồ sơ"}, {"id": 1179, "c": "Office", "w": "office supplies", "m": "văn phòng phẩm"}, {"id": 1180, "c": "Customer", "w": "customer", "m": "khách hàng"}, {"id": 1181, "c": "Customer", "w": "price", "m": "giá"}, {"id": 1182, "c": "Customer", "w": "discount", "m": "giảm giá"}, {"id": 1183, "c": "Customer", "w": "quotation", "m": "báo giá"}, {"id": 1184, "c": "Customer", "w": "contract", "m": "hợp đồng"}, {"id": 1185, "c": "Customer", "w": "order", "m": "đơn đặt hàng"}, {"id": 1186, "c": "Customer", "w": "payment", "m": "thanh toán"}, {"id": 1187, "c": "Customer", "w": "invoice", "m": "hóa đơn"}, {"id": 1188, "c": "Customer", "w": "warranty", "m": "bảo hành"}, {"id": 1189, "c": "Customer", "w": "service", "m": "dịch vụ"}, {"id": 1190, "c": "Customer", "w": "support", "m": "hỗ trợ"}, {"id": 1191, "c": "Customer", "w": "satisfied", "m": "hài lòng"}, {"id": 1192, "c": "Customer", "w": "complain", "m": "phàn nàn"}, {"id": 1193, "c": "Customer", "w": "refund", "m": "hoàn tiền"}, {"id": 1194, "c": "Customer", "w": "quality issue", "m": "vấn đề chất lượng"}, {"id": 1195, "c": "Customer", "w": "delivery time", "m": "thời gian giao hàng"}, {"id": 1196, "c": "Customer", "w": "best price", "m": "giá tốt nhất"}, {"id": 1197, "c": "Customer", "w": "long-term partner", "m": "đối tác lâu dài"}, {"id": 1198, "c": "Customer", "w": "thank you for your support", "m": "cảm ơn sự hỗ trợ của bạn"}, {"id": 1199, "c": "Customer", "w": "please confirm", "m": "vui lòng xác nhận"}, {"id": 1200, "c": "Health", "w": "headache", "m": "đau đầu"}, {"id": 1201, "c": "Health", "w": "stomachache", "m": "đau bụng"}, {"id": 1202, "c": "Health", "w": "back pain", "m": "đau lưng"}, {"id": 1203, "c": "Health", "w": "fever", "m": "sốt"}, {"id": 1204, "c": "Health", "w": "cough", "m": "ho"}, {"id": 1205, "c": "Health", "w": "cold", "m": "cảm lạnh"}, {"id": 1206, "c": "Health", "w": "medicine", "m": "thuốc"}, {"id": 1207, "c": "Health", "w": "doctor", "m": "bác sĩ"}, {"id": 1208, "c": "Health", "w": "hospital", "m": "bệnh viện"}, {"id": 1209, "c": "Health", "w": "pharmacy", "m": "nhà thuốc"}, {"id": 1210, "c": "Health", "w": "tired", "m": "mệt"}, {"id": 1211, "c": "Health", "w": "hungry", "m": "đói"}, {"id": 1212, "c": "Health", "w": "thirsty", "m": "khát"}, {"id": 1213, "c": "Health", "w": "sleep well", "m": "ngủ ngon"}, {"id": 1214, "c": "Health", "w": "drink water", "m": "uống nước"}, {"id": 1215, "c": "Health", "w": "eat healthy", "m": "ăn uống lành mạnh"}, {"id": 1216, "c": "Health", "w": "blood pressure", "m": "huyết áp"}, {"id": 1217, "c": "Health", "w": "checkup", "m": "khám sức khỏe"}, {"id": 1218, "c": "Health", "w": "rest", "m": "nghỉ ngơi"}, {"id": 1219, "c": "Health", "w": "feel better", "m": "cảm thấy đỡ hơn"}, {"id": 1220, "c": "Technology", "w": "smartphone", "m": "điện thoại thông minh"}, {"id": 1221, "c": "Technology", "w": "application", "m": "ứng dụng"}, {"id": 1222, "c": "Technology", "w": "download", "m": "tải xuống"}, {"id": 1223, "c": "Technology", "w": "upload", "m": "tải lên"}, {"id": 1224, "c": "Technology", "w": "update", "m": "cập nhật"}, {"id": 1225, "c": "Technology", "w": "install", "m": "cài đặt"}, {"id": 1226, "c": "Technology", "w": "screen", "m": "màn hình"}, {"id": 1227, "c": "Technology", "w": "battery", "m": "pin"}, {"id": 1228, "c": "Technology", "w": "charger", "m": "bộ sạc"}, {"id": 1229, "c": "Technology", "w": "wifi", "m": "mạng wifi"}, {"id": 1230, "c": "Technology", "w": "data", "m": "dữ liệu"}, {"id": 1231, "c": "Technology", "w": "backup", "m": "sao lưu"}, {"id": 1232, "c": "Technology", "w": "delete", "m": "xóa"}, {"id": 1233, "c": "Technology", "w": "save", "m": "lưu"}, {"id": 1234, "c": "Technology", "w": "search", "m": "tìm kiếm"}, {"id": 1235, "c": "Technology", "w": "website", "m": "trang web"}, {"id": 1236, "c": "Technology", "w": "account", "m": "tài khoản"}, {"id": 1237, "c": "Technology", "w": "log in", "m": "đăng nhập"}, {"id": 1238, "c": "Technology", "w": "log out", "m": "đăng xuất"}, {"id": 1239, "c": "Technology", "w": "settings", "m": "cài đặt"}];
+extra.forEach(function(x){ if(!vocabularyLibrary.some(function(y){return y.w===x.w&&y.c===x.c;}))vocabularyLibrary.push(x); });
+Object.assign(vocabCategoryNames,{"Production": "🏭 Sản xuất & Máy móc", "Quality": "🎯 Chất lượng & Cải tiến", "Management": "👔 Quản lý & Họp", "Daily Life": "🏠 Cuộc sống hằng ngày", "Travel": "✈️ Du lịch & Ăn uống", "Safety": "🦺 An toàn lao động", "Maintenance": "🔧 Bảo trì & Sửa chữa", "Logistics": "🚚 Kho & Giao hàng", "Office": "💼 Văn phòng & Email", "Customer": "🤝 Khách hàng & Bán hàng", "Health": "❤️ Sức khỏe", "Technology": "📱 Công nghệ"});
+var icons={"Production": "🏭", "Quality": "🎯", "Management": "👔", "Daily Life": "🏠", "Travel": "✈️", "Safety": "🦺", "Maintenance": "🔧", "Logistics": "🚚", "Office": "💼", "Customer": "🤝", "Health": "❤️", "Technology": "📱"};
+
+window.renderCatGrid=function(){
+ var grid=document.getElementById('catGrid'); if(!grid)return;
+ grid.innerHTML=Object.keys(vocabCategoryNames).map(function(c){
+  var n=getLibraryItems(c).length;
+  var name=vocabCategoryNames[c].replace(/^\S+\s/,'');
+  return '<button class="catTile" onclick="openLibraryCategory(\''+c+'\')"><span class="ci">'+(icons[c]||'📚')+'</span><b>'+name+'</b><span>'+n+' từ/cụm từ ›</span></button>';
+ }).join('');
+};
+renderCatGrid();
+/* Daily cards: tap = start immediately */
+var origSet=window.setDailyMode;
+window.setDailyMode=function(m,btn){ if(origSet)origSet(m,btn); show('daily'); if(window.startDaily)startDaily(); };
+})();
+</script>
+<script>
+(function(){
+ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+ var CTX={
+  Production:'Dùng trong nhà máy khi nói về dây chuyền, máy móc, sản lượng và tiến độ sản xuất.',
+  Quality:'Dùng khi kiểm tra chất lượng, báo cáo lỗi và họp cải tiến với bộ phận QA/QC.',
+  Management:'Dùng trong họp, giao việc, báo cáo tiến độ và trao đổi với cấp trên, đồng nghiệp.',
+  'Daily Life':'Dùng trong sinh hoạt hằng ngày ở nhà và khi trò chuyện thân mật.',
+  Travel:'Dùng khi đi lại, đặt phòng, gọi món và hỏi đường.',
+  Safety:'Dùng trong huấn luyện an toàn, nhắc nhở và báo cáo nguy cơ tại nơi làm việc.',
+  Maintenance:'Dùng khi máy có sự cố, gọi bảo trì và mô tả tình trạng thiết bị.',
+  Logistics:'Dùng ở kho, khi giao nhận hàng và trao đổi với nhà cung cấp, khách hàng.',
+  Office:'Dùng trong email, tài liệu và công việc văn phòng hằng ngày.',
+  Customer:'Dùng khi trao đổi với khách hàng về giá, đơn hàng, giao hàng và chất lượng.',
+  Health:'Dùng khi nói về sức khỏe, triệu chứng và đi khám.',
+  Technology:'Dùng khi nói về điện thoại, ứng dụng, máy tính và internet.'
+ };
+ var EX={
+  Production:'We need to check {w} on this line today.',
+  Quality:'We need to improve {w} this month.',
+  Management:'Please update me on {w} in the meeting.',
+  'Daily Life':'I usually {w} in the morning.',
+  Travel:'Excuse me, where is {w}?',
+  Safety:'Please remember {w} before you start work.',
+  Maintenance:'Can you check {w} for me?',
+  Logistics:'Please confirm {w} today.',
+  Office:'Please send me {w} by email.',
+  Customer:'Thank you. We will confirm {w} soon.',
+  Health:'I have {w} today.',
+  Technology:'I need to update {w} on my phone.'
+ };
+ var items=[],idx=0,cat='';
+ function exampleOf(x){ return x.example || (EX[x.c]||'I use {w} every day.').replace('{w}',x.w); }
+ function usageOf(x){
+   if(x.usage)return x.usage;
+   var n=x.w.split(' ').length;
+   if(n>=3)return 'Đây là cụm từ cố định, học cả cụm và đặt vào câu như ví dụ bên dưới, đừng dịch từng từ.';
+   if(n===2)return 'Cụm hai từ thường đi cùng nhau. Khi nói, nhấn mạnh vào từ đầu tiên: "'+x.w+'".';
+   return 'Từ đơn, có thể đứng sau "the/a" hoặc sau động từ. Nghe mẫu rồi đọc lại 3 lần để nhớ âm.';
+ }
+ window.openLibraryCategory=function(c){
+   cat=c; items=getLibraryItems(c); idx=0;
+   document.getElementById('libCatLabel').textContent=vocabCategoryNames[c].toUpperCase();
+   show('libraryPlay'); render();
+ };
+ window.libMove=function(d){ idx=Math.min(items.length-1,Math.max(0,idx+d)); render(); };
+ function render(){
+   var el=document.getElementById('libCard'); if(!el||!items.length)return;
+   var x=items[idx];
+   var saved=(state.words||[]).some(function(y){return String(y.w).toLowerCase()===x.w.toLowerCase();});
+   var note=(state.wordNotes||{})[x.w]||'';
+   el.innerHTML='<div class="sectionhead"><span class="pill">TỪ '+(idx+1)+' / '+items.length+'</span><span class="small">Vuốt ngang để chuyển</span></div>'
+    +'<div class="libWord">'+esc(x.w)+'</div>'
+    +(x.phonetic?'<div class="muted">'+esc(x.phonetic)+'</div>':'')
+    +'<div class="phrase"><div class="vi">'+esc(x.m)+'</div></div>'
+    +'<div class="libSec"><b>📍 Ngữ cảnh dùng</b>'+esc(x.context||CTX[x.c]||'')+'</div>'
+    +'<div class="libSec"><b>🧩 Cách dùng</b>'+esc(usageOf(x))+'</div>'
+    +'<div class="libSec"><b>✍️ Câu ví dụ</b><span class="ex">'+esc(exampleOf(x))+'</span>'
+    +(x.exampleMeaning?'<br><span class="muted">'+esc(x.exampleMeaning)+'</span>':'')
+    +' <button class="btn light" style="padding:5px 10px" id="libExSpeak">🔊</button></div>'
+    +'<div class="libNav"><button class="btn light" id="libSpeak">🔊 Nghe từ</button>'
+    +'<button class="btn secondary" id="libMic">🎙️ Đọc theo</button></div>'
+    +'<div id="libMicOut" class="feedback"></div>'
+    +'<div class="libNav"><button class="btn light" id="libAI">🤖 AI giải thích sâu</button>'
+    +'<button class="btn secondary" id="libSave">'+(saved?'✓ Đã lưu':'+ Lưu vào sổ')+'</button></div>'
+    +(note?'<div class="libSec" id="libAIOut"><b>🤖 AI nhận xét</b>'+esc(note)+'</div>':'<div id="libAIOut"></div>')
+    +'<div class="libNav"><button class="btn light" onclick="libMove(-1)" '+(idx===0?'disabled':'')+'>← Từ trước</button>'
+    +'<button class="btn" onclick="libMove(1)" '+(idx>=items.length-1?'disabled':'')+'>Từ tiếp theo →</button></div>'
+    +(items.length<100
+      ?'<button class="btn libExpand" id="libExpand">✨ AI thêm 10 từ cho chủ đề này ('+items.length+'/100)</button>'
+      :'<div class="libSec"><b>🎉 Chủ đề đã đủ 100 từ</b></div>');
+   document.getElementById('libSpeak').onclick=function(){speakEnglish(x.w);};
+   document.getElementById('libExSpeak').onclick=function(){speakEnglish(exampleOf(x));};
+   document.getElementById('libSave').onclick=function(){ if(!saved){saveLibraryWord(x.id); render(); if(window.renderCatGrid)renderCatGrid();} };
+   document.getElementById('libMic').onclick=function(){ readCheck(x); };
+   document.getElementById('libAI').onclick=function(){ aiExplain(x); };
+   var ex=document.getElementById('libExpand');
+   if(ex)ex.onclick=async function(){
+     ex.disabled=true; ex.textContent='⏳ AI đang tạo thêm 10 từ...';
+     await generateLibraryWords(cat);
+     items=getLibraryItems(cat);
+     if(window.renderCatGrid)renderCatGrid();
+     render();
+   };
+ }
+ function readCheck(x){
+   var out=document.getElementById('libMicOut');
+   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){out.className='feedback bad';out.textContent='Máy chưa hỗ trợ nhận giọng nói, anh nghe mẫu rồi đọc theo thành tiếng nhé.';return;}
+   var rec=new SR(); rec.lang='en-US';
+   out.className='feedback'; out.textContent='Đang nghe anh đọc "'+x.w+'"...';
+   rec.onresult=function(e){
+     var heard=e.results[0][0].transcript;
+     var norm=function(t){return t.toLowerCase().replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean);};
+     var tw=norm(x.w),hw=norm(heard);
+     var hit=tw.filter(function(w){return hw.indexOf(w)>=0;}).length;
+     var pct=Math.round(hit/tw.length*100);
+     out.className='feedback '+(pct>=70?'good':'bad');
+     out.textContent='Máy nghe: "'+heard+'" · Đúng khoảng '+pct+'%'+(pct>=70?', phát âm tốt lắm anh!':', anh bấm Nghe từ rồi đọc lại chậm hơn nhé.');
+   };
+   rec.onerror=function(){out.className='feedback bad';out.textContent='Chưa nghe rõ, anh bấm Đọc theo thử lại nhé.';};
+   rec.start();
+ }
+ async function aiExplain(x){
+   var out=document.getElementById('libAIOut');
+   out.innerHTML='<div class="libSec">🤖 AI đang phân tích từ này...</div>';
+   try{
+     var r=await fetch('https://my-english-journey-ai.vudinhtu-me.workers.dev/',{
+       method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({message:'Giải thích ngắn gọn bằng tiếng Việt cho người Việt học tiếng Anh về "'+x.w+'" (nghĩa: '+x.m+', chủ đề: '+vocabCategoryNames[x.c]+'). Gồm: 1) phiên âm dễ đọc, 2) ngữ cảnh dùng, 3) cách dùng/cụm hay đi kèm, 4) một câu ví dụ kèm dịch, 5) lỗi người Việt hay mắc. Ngắn gọn, dễ hiểu.',history:[]})
+     });
+     var data=await r.json();
+     if(!r.ok||!data.success)throw new Error(data.error||'AI connection failed');
+     if(!state.wordNotes)state.wordNotes={};
+     state.wordNotes[x.w]=data.reply; persist();
+     out.innerHTML='<div class="libSec"><b>🤖 AI nhận xét</b>'+esc(data.reply)+'</div>';
+   }catch(e){
+     out.innerHTML='<div class="libSec">Lỗi kết nối AI: '+esc(e.message)+'</div>';
+   }
+ }
+})();
 </script>
 </body></html>
