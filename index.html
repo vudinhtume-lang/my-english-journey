@@ -206,6 +206,100 @@ h3{font-size:17px}
 .libSec .ex{font-weight:700;color:var(--navy)}
 #libAIOut{white-space:pre-wrap}
 .libExpand{width:100%;margin-top:14px}
+/* App shell: no page scroll, only inner content when truly long */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh}
+.app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding-bottom:0!important}
+.hero{flex:0 0 auto}
+.content{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:86px!important;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+/* Compact hero */
+.hero{margin:10px 12px 0!important;padding:12px 14px!important;border-radius:22px!important}
+.avatar{width:46px!important;height:46px!important}
+.greettext .hello{font-size:11px}
+.greettext .name{font-size:19px!important}
+.greettext .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progressbox{margin-top:10px!important;padding:9px 12px!important}
+.progressrow{margin-bottom:6px!important}
+/* Home fits one screen */
+#home.active{display:flex;flex-direction:column;height:100%}
+#home .sectionhead{margin:2px 0 8px}
+#home .sectionhead h2{font-size:19px!important}
+#home .card{margin-bottom:10px;padding:13px 15px}
+#home .lesson h3{font-size:18px;margin:5px 0 3px}
+#home .lesson p{font-size:12.5px;margin:0 0 10px}
+#home .btn{padding:9px 14px;font-size:14px}
+#home .dailyCard{margin:0 0 10px;padding:13px 15px}
+#home .dailyCard b{font-size:17px}
+#home .dailyCard span{font-size:12.5px;line-height:1.4}
+#home .dailyCard .go{margin-top:8px;padding:7px 14px;font-size:13px}
+#home .grid{gap:9px;flex:1;grid-template-rows:1fr 1fr}
+#home .tile{min-height:0!important;padding:11px 13px;display:flex;flex-direction:column;justify-content:center}
+#home .tile .ico{width:38px;height:38px;border-radius:12px}
+#home .tile .ico svg{width:21px;height:21px}
+#home .tile b{margin-top:7px!important;font-size:13.5px!important}
+#home .tile span{font-size:11px!important}
+#home .notice{display:none}
+/* Other tabs: tighter so most fit without scrolling */
+.view h2{margin:4px 0 6px}
+.view>.muted{margin:0 0 10px}
+.card{margin-bottom:11px}
+.tile{min-height:92px!important}
+#gamesPanel .tile{min-height:104px!important}
+.catTile{min-height:88px;padding:12px}
+.catTile .ci{font-size:25px}
+.catGrid{gap:10px}
+.stepRow{padding:10px 12px;margin:7px 0}
+.mode{padding:8px 3px}
+.libSec{padding:10px 12px;margin-top:8px;font-size:13.5px}
+.libWord{font-size:27px;margin:10px 0 4px}
+.libNav{margin-top:11px}
+@media(max-height:700px){
+ .hero{padding:10px 12px!important}
+ .avatar{width:40px!important;height:40px!important}
+ #home .lesson p{display:none}
+ #home .tile span{display:none}
+}
+/* fit2 */
+.content{padding-top:10px!important;padding-bottom:78px!important}
+.hero{margin-top:8px!important;padding:10px 13px!important}
+.progressbox{padding:7px 11px!important;margin-top:8px!important}
+#home .sectionhead{margin-bottom:6px}
+#home .sectionhead h2{font-size:17px!important}
+#home .card{padding:11px 14px;margin-bottom:8px}
+#home .dailyCard{padding:11px 14px;margin-bottom:8px}
+#home .grid{gap:8px}
+#home .tile{padding:9px 12px}
+#home .tile .ico{width:34px;height:34px}
+#home .tile b{margin-top:5px!important}
+#gamesPanel .tile{min-height:92px!important;padding:11px}
+#gamesPanel .tile .ico{width:46px;height:46px;font-size:25px}
+/* fit3 phone width */
+.greettext .sub{font-size:10.5px}
+#home .lesson p{margin-bottom:8px;font-size:12px}
+#home .dailyCard span{font-size:12px}
+#home .btn{padding:8px 13px}
+#home .tile b{font-size:13px!important;line-height:1.2}
+#home .tile span{font-size:10.5px!important;line-height:1.25}
+#daily h2{font-size:20px!important}
+#daily .card{padding:11px 13px;margin-bottom:9px}
+#daily .stepRow{padding:8px 11px;margin:6px 0;border-radius:15px}
+#daily .stepNum{width:32px;height:32px;font-size:14px}
+#daily .stepRow b{font-size:14px}
+#daily .stepRow .muted{font-size:11.5px}
+#daily .dailyStart{padding:12px;font-size:16px;margin-top:6px}
+#daily #dailyPlan .muted{margin-bottom:4px}
+.mode b{font-size:12.5px}
+.mode span{font-size:11px}
+.content{padding-bottom:72px!important}
+#home .sectionhead{margin-bottom:5px}
+#home .grid{gap:7px}
+.avatar{width:43px!important;height:43px!important}
+#home .tile{padding:8px 11px}
+#home .tile .ico{width:31px;height:31px}
+#home .dailyCard .go{margin-top:6px;padding:6px 12px}
+#home .lesson h3{font-size:17px}
+#home .card,#home .dailyCard{margin-bottom:7px}
 </style>
 </head>
 <body>
