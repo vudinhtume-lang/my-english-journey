@@ -373,6 +373,12 @@ body{height:100vh;height:100dvh}
 #progress .weekbar:not(.on) i{height:18px!important}
 #progress .skillRow{margin:3px 0}
 #anaSuggest{font-size:12px;line-height:1.45}
+/* analysis spacing fix */
+#progress .analysisCard{flex:none}
+#progress .analysisCard .weekbars{height:auto;min-height:70px;align-items:flex-end;margin-top:10px}
+#anaRows{flex:none;margin-top:6px!important}
+#progress .card:has(#anaSuggest){flex:1;display:flex;flex-direction:column}
+#anaSuggest{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 </style>
 </head>
 <body>
